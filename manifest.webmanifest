@@ -1,0 +1,16 @@
+{
+  "name": "EMCA Homes — Kitwe & Lusaka Executive Apartments",
+  "short_name": "EMCA Homes",
+  "description": "Move-in ready furnished executive apartments in Kitwe’s Peaceful Riverside and Lusaka’s Zamtel Flats (Ibex Hill / Kabulonga).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f1419",
+  "icons": [
+    {
+      "src": "assets/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# EMCA Homes — Production Netlify Configuration
+# Zero-build static edge deployment (minimum compute & carbon footprint)
+# Hardened with OWASP / VibeSec security headers + immutable green edge caching
+
+[build]
+  publish = "."
+
+# Global Security & Privacy Headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://open.er-api.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Eco-Friendly Immutable Edge Caching for Optimized Media Assets (1 Year)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Stale-While-Revalidate Caching for Stylesheets & Application Script
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+
+# Clean fallback redirect to index for unknown paths
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f1419" />
+  <title>EMCA Homes — Furnished Apartments & Real Estate Rentals in Kitwe & Lusaka, Zambia</title>
+  <meta name="description" content="Move-in ready executive furnished apartments in Kitwe’s Peaceful Riverside and Lusaka’s Zamtel Flats (Ibex Hill / Kabulonga) with transparent daily Kwacha rates starting at K850." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       TEPUSOLUTIONS.COM — SPARK FLASHES SCREEN ANIMATION ONLY
+       ===================================================================== -->
+  <div class="tepu-flash-layer" aria-hidden="true">
+    <div class="tepu-particles"></div>
+    <div class="tepu-sweep"></div>
+    <canvas id="tepu-spark-canvas" class="tepu-spark-canvas"></canvas>
+  </div>
+
+  <!-- =====================================================================
+       FULL-WIDTH POLISHED PAGE UI (APARTMENTS.COM PROTOTYPE FOR EMCA HOMES)
+       ===================================================================== -->
+  <div class="emca-portal-shell">
+    <!-- Clean Full-Width Navigation Header -->
+    <header class="main-header">
+      <div class="header-left">
+        <a href="#top" class="brand-lockup" id="top">
+          <span class="brand-mark">
+            <img src="assets/logo.jpg" alt="EMCA Homes Logo" class="brand-logo-img" decoding="async" />
+          </span>
+          <span class="brand-text-wrap">
+            <span class="brand-name">EMCA Homes</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-center" aria-label="Primary navigation">
+        <a href="#listings" class="nav-link nav-link-desktop">Apartments</a>
+        <a href="#neighborhood-map" class="nav-link nav-link-desktop">Map</a>
+        <a href="#calculator" class="nav-link nav-link-desktop">Estimator</a>
+        <a href="#payments" class="nav-link nav-link-desktop">Payments</a>
+        <a href="#connect" class="nav-link nav-link-desktop">Contact</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="currency-switch currency-switch--light" role="group" aria-label="Currency selector">
+          <button type="button" class="currency-btn active" data-currency="ZMW">ZMK K</button>
+          <button type="button" class="currency-btn" data-currency="USD">USD $</button>
+        </div>
+        <button type="button" id="open-menu-btn" class="icon-menu-btn" aria-label="Open navigation menu">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+      <div id="header-scroll-progress" class="header-scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION — EMCA HOMES ARCHITECTURAL ENTRANCE SHOWCASE (TASK 1)
+         ===================================================================== -->
+    <main>
+      <section class="hero-section" aria-label="EMCA Homes Showcase">
+        <img
+          src="assets/hero_main.jpg"
+          alt="EMCA Homes gated stone-pillared executive residence entrance in Kitwe and Lusaka, Zambia"
+          class="hero-bg-photo"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-scrim"></div>
+        <div class="hero-flash-accent"></div>
+
+        <div class="hero-content">
+          <div class="hero-brand-stack">
+            <div class="hero-brand-tag">EMCA HOMES</div>
+            <div class="hero-city-line"><span class="hero-rule"></span>Kitwe-Lusaka<span class="hero-rule"></span></div>
+          </div>
+          <h1 class="hero-title">More Space Than a Hotel. Ready From Day One.</h1>
+          <p class="hero-subtitle">
+            Fully furnished executive apartments in Kitwe’s peaceful Riverside and Lusaka’s Zamtel Flats—with transparent daily Kwacha rates starting at <strong>K850</strong>.
+          </p>
+        </div>
+
+        <!-- Connected Official Channels Stepped Down at Bottom of Hero -->
+        <div class="hero-connect-strip hero-connect-strip--bottom">
+          <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="hero-channel-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#25d366"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <span>WhatsApp +260 96 9235707 ↗</span>
+          </a>
+          <a href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer" class="hero-channel-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#60a5fa"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            <span>Facebook Page ↗</span>
+          </a>
+          <a href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer" class="hero-channel-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#fb7185"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            <span>TikTok Tours ↗</span>
+          </a>
+          <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="hero-channel-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#34d399"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            <span>Google Maps Pin ↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Brand Trust & Extended Stay Banner -->
+      <section class="promo-banner" aria-label="EMCA Homes brand promise">
+        <div class="promo-copy">
+          <h2>Move-In Ready Executive Apartments in Kitwe &amp; Lusaka</h2>
+          <p>Rated 9.7–10/10 by Guests • Superhost Managed — Transparent daily Kwacha rates from K850 to K1,500 per day, plus 18% savings on 30+ day bookings.</p>
+        </div>
+        <div class="promo-actions">
+          <a href="#calculator" class="btn-white-pill">Calculate Savings</a>
+          <a href="#payments" class="btn-ghost-white">Payment Methods</a>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           EXPLORE RENTALS IN KITWE & LUSAKA
+           ===================================================================== -->
+      <section id="listings" class="portal-section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Verified Kitwe &amp; Lusaka Inventory</div>
+            <h2 class="section-title">Explore Rentals in Kitwe &amp; Lusaka, Zambia</h2>
+            <p class="section-subtitle" id="results-summary">Showing 4 verified EMCA Homes furnished residences across Kitwe &amp; Lusaka</p>
+          </div>
+          <div class="sort-wrap">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">EMCA Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" id="category-pills">
+            <button type="button" class="filter-pill active" data-filter="all">All Properties</button>
+            <button type="button" class="filter-pill" data-filter="lusaka">Lusaka (Ibex Hill)</button>
+            <button type="button" class="filter-pill" data-filter="riverside">Peaceful Riverside</button>
+            <button type="button" class="filter-pill" data-filter="2bed">2 Bedrooms</button>
+            <button type="button" class="filter-pill" data-filter="3bed">3 Bedrooms</button>
+            <button type="button" class="filter-pill" data-filter="cbu">Near CBU</button>
+            <button type="button" class="filter-pill" data-filter="corporate">Corporate Ready</button>
+          </div>
+        </div>
+
+        <div id="listings-grid" class="listings-grid"></div>
+      </section>
+
+      <!-- =====================================================================
+           TASK 3: 3D ARCHITECTURAL CORPORATE MAP (KITWE & LUSAKA CORRIDORS)
+           ===================================================================== -->
+      <section id="neighborhood-map" class="portal-section portal-section--warm">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Peaceful Riverside · Mukuba Road &amp; Ibex Hill / Kabulonga</div>
+            <h2 class="section-title">3D Architectural Portfolio Map</h2>
+            <p class="section-subtitle">Explore all four verified EMCA Homes residences with live daily rates and nearest corporate, diplomatic &amp; retail landmarks.</p>
+          </div>
+          <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn-primary-sm">
+            Open Full Google Maps ↗
+          </a>
+        </div>
+
+        <div class="map-split">
+          <div class="interactive-map-card" id="kitwe-map-canvas">
+            <span class="map-zone-pill" style="left:14px;">Kitwe · Peaceful Riverside</span>
+            <span class="map-zone-pill" style="right:14px;">Lusaka · Ibex Hill / Kabulonga</span>
+
+            <!-- 3D Isometric Architectural Corporate Map SVG (Zero Noisy Animation) -->
+            <svg class="map-svg" viewBox="0 0 760 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="mapTerrain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e5ece8" />
+                  <stop offset="50%" stop-color="#eef2ef" />
+                  <stop offset="100%" stop-color="#dfe7e2" />
+                </linearGradient>
+                <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a8cde3" />
+                  <stop offset="50%" stop-color="#c3e0f2" />
+                  <stop offset="100%" stop-color="#9ec5dd" />
+                </linearGradient>
+                <linearGradient id="parkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#cbe1d0" />
+                  <stop offset="100%" stop-color="#b7d4be" />
+                </linearGradient>
+                <filter id="bldgShadow" x="-20%" y="-20%" width="150%" height="150%">
+                  <feDropShadow dx="6" dy="8" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.18" />
+                </filter>
+              </defs>
+
+              <!-- Base Contoured Terrain -->
+              <rect width="760" height="470" fill="url(#mapTerrain)" />
+
+              <!-- Subtle Isometric Architectural Grid -->
+              <g stroke="#cbd6d0" stroke-width="0.7" opacity="0.55">
+                <line x1="0" y1="90" x2="760" y2="90" />
+                <line x1="0" y1="180" x2="760" y2="180" />
+                <line x1="0" y1="270" x2="760" y2="270" />
+                <line x1="0" y1="360" x2="760" y2="360" />
+                <line x1="120" y1="0" x2="120" y2="470" />
+                <line x1="250" y1="0" x2="250" y2="470" />
+                <line x1="380" y1="0" x2="380" y2="470" />
+                <line x1="510" y1="0" x2="510" y2="470" />
+                <line x1="640" y1="0" x2="640" y2="470" />
+              </g>
+
+              <!-- Architectural Corridor Divider (Kitwe / Lusaka Split) -->
+              <line x1="395" y1="14" x2="395" y2="380" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.6" />
+
+              <!-- Manicured Green Parcels & Riverside Canopy -->
+              <polygon points="28,70 182,42 214,132 58,158" fill="url(#parkGrad)" />
+              <polygon points="236,225 368,200 385,275 256,296" fill="url(#parkGrad)" />
+              <polygon points="430,68 605,46 636,134 460,155" fill="url(#parkGrad)" />
+              <polygon points="565,248 730,224 745,314 580,336" fill="url(#parkGrad)" />
+
+              <!-- Kafue River Corridor -->
+              <path d="M-20,338 Q125,288 265,332 T415,315 L415,365 Q275,382 135,342 T-20,388 Z" fill="url(#riverGrad)" stroke="#8ebcd8" stroke-width="1.5" />
+
+              <!-- Multi-Lane Architectural Avenues (Perspective Road Network) -->
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <!-- Road Outer Shoulders -->
+                <path d="M-10,192 L392,158" stroke="#cbd5e1" stroke-width="18" fill="none" />
+                <path d="M-10,192 L392,158" stroke="#ffffff" stroke-width="13" fill="none" />
+                <path d="M-10,192 L392,158" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="7 7" fill="none" />
+
+                <path d="M185,-10 L218,370" stroke="#cbd5e1" stroke-width="14" fill="none" />
+                <path d="M185,-10 L218,370" stroke="#ffffff" stroke-width="10" fill="none" />
+
+                <!-- Lusaka Lake Road / Ibex Hill Arterial -->
+                <path d="M398,176 L770,148" stroke="#cbd5e1" stroke-width="18" fill="none" />
+                <path d="M398,176 L770,148" stroke="#ffffff" stroke-width="13" fill="none" />
+                <path d="M398,176 L770,148" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="7 7" fill="none" />
+
+                <path d="M548,-10 L578,375" stroke="#cbd5e1" stroke-width="14" fill="none" />
+                <path d="M548,-10 L578,375" stroke="#ffffff" stroke-width="10" fill="none" />
+              </g>
+
+              <!-- 3D EXTRUDED ARCHITECTURAL LANDMARK STRUCTURES -->
+              <!-- Copperbelt University 3D Campus Block (Top Left) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="78,94 128,82 152,96 102,108" fill="#cbd5e1" />
+                <polygon points="78,94 102,108 102,126 78,112" fill="#94a3b8" />
+                <polygon points="102,108 152,96 152,114 102,126" fill="#64748b" />
+              </g>
+
+              <!-- Nkana Mall 3D Retail Structure -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="274,78 332,68 358,84 300,94" fill="#d8e0e8" />
+                <polygon points="274,78 300,94 300,112 274,96" fill="#94a3b8" />
+                <polygon points="300,94 358,84 358,102 300,112" fill="#475569" />
+              </g>
+
+              <!-- Crossroads Mall 3D Retail Hub (Lusaka) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="444,92 496,80 520,94 468,106" fill="#d8e0e8" />
+                <polygon points="444,92 468,106 468,124 444,110" fill="#94a3b8" />
+                <polygon points="468,106 520,94 520,112 468,124" fill="#475569" />
+              </g>
+
+              <!-- U.S. Embassy 3D Diplomatic Complex (Lusaka) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="622,84 680,72 706,88 648,100" fill="#dce3ea" />
+                <polygon points="622,84 648,100 648,120 622,104" fill="#94a3b8" />
+                <polygon points="648,100 706,88 706,108 648,120" fill="#334155" />
+              </g>
+
+              <!-- 3D EXTRUDED EMCA HOMES RESIDENCE STRUCTURES -->
+              <!-- EMCA Flagship Suite 1 (Mukuba Rd, Riverside) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="104,228 158,214 186,232 132,246" fill="#334155" />
+                <polygon points="104,228 132,246 132,270 104,252" fill="#475569" />
+                <polygon points="132,246 186,232 186,256 132,270" fill="#1e293b" />
+                <polygon points="116,226 156,216 172,226 132,236" fill="#d4b483" opacity="0.88" />
+              </g>
+
+              <!-- EMCA Flagship Suite 2 (1 Mukuba Rd, Riverside) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="248,218 304,204 334,222 278,236" fill="#334155" />
+                <polygon points="248,218 278,236 278,262 248,244" fill="#475569" />
+                <polygon points="278,236 334,222 334,248 278,262" fill="#1e293b" />
+                <polygon points="262,216 302,206 318,216 278,226" fill="#d4b483" opacity="0.88" />
+              </g>
+
+              <!-- EMCA Spacious Zamtel Flat (Lake Rd, Ibex Hill) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="444,232 498,218 526,236 472,250" fill="#b86b4b" />
+                <polygon points="444,232 472,250 472,276 444,258" fill="#a05a3c" />
+                <polygon points="472,250 526,236 526,262 472,276" fill="#7c4128" />
+              </g>
+
+              <!-- EMCA Haven 3-Bedroom Duplex (Zamtel Flats F9, Lusaka) -->
+              <g filter="url(#bldgShadow)">
+                <polygon points="602,224 662,208 694,228 634,244" fill="#b86b4b" />
+                <polygon points="602,224 634,244 634,274 602,254" fill="#a05a3c" />
+                <polygon points="634,244 694,228 694,258 634,274" fill="#7c4128" />
+              </g>
+
+              <!-- Subtle Architectural Tree Canopies -->
+              <g fill="#5c8a6b" opacity="0.72">
+                <circle cx="52" cy="140" r="10" /><circle cx="66" cy="148" r="8" />
+                <circle cx="216" cy="264" r="9" /><circle cx="358" cy="260" r="10" />
+                <circle cx="428" cy="144" r="9" /><circle cx="590" cy="272" r="10" /><circle cx="718" cy="268" r="11" />
+              </g>
+
+              <!-- Crisp Architectural Corridor Street Labels -->
+              <text x="58" y="180" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="1">MUKUBA ROAD · RIVERSIDE</text>
+              <text x="454" y="164" fill="#334155" font-size="10" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="1">LAKE ROAD · IBEX HILL / KABULONGA</text>
+              <text x="34" y="346" fill="#0369a1" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700" letter-spacing="1">KAFUE RIVER CORRIDOR</text>
+            </svg>
+
+            <!-- 3D Architectural Price-on-Top Property Pins (All 4 EMCA Homes) -->
+            <button type="button" class="map-pin-btn active" data-prop-id="emca-1" style="left:19%; top:50%;">
+              <span class="map-pin-price">K1,500/day</span>
+              <span class="map-pin-name">Flagship Suite 1</span>
+            </button>
+            <button type="button" class="map-pin-btn" data-prop-id="emca-2" style="left:38%; top:48%;">
+              <span class="map-pin-price">K1,500/day</span>
+              <span class="map-pin-name">Flagship Suite 2</span>
+            </button>
+            <button type="button" class="map-pin-btn" data-prop-id="emca-3" style="left:64%; top:51%;">
+              <span class="map-pin-price">K850/day</span>
+              <span class="map-pin-name">Zamtel Flat B9</span>
+            </button>
+            <button type="button" class="map-pin-btn" data-prop-id="emca-4" style="left:85%; top:49%;">
+              <span class="map-pin-price">K1,200/day</span>
+              <span class="map-pin-name">EMCA Haven Duplex</span>
+            </button>
+
+            <!-- Nearest Architectural Landmark Structures -->
+            <span class="map-landmark-tag" style="left:16%; top:21%;">🎓 CBU (4 min)</span>
+            <span class="map-landmark-tag" style="left:41%; top:18%;">🛍 Nkana Mall (7 min)</span>
+            <span class="map-landmark-tag" style="left:63%; top:21%;">🛍 Crossroads Mall</span>
+            <span class="map-landmark-tag" style="left:86%; top:20%;">🏛 U.S. Embassy</span>
+
+            <!-- Floating Selected Pin Preview -->
+            <div class="map-floating-card" id="map-preview-card">
+              <div>
+                <div style="font-size:10.5px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.08em;">Selected Residence</div>
+                <div id="map-preview-title" style="font-weight:700;font-size:14.5px;">EMCA Homes Flagship Suite 1</div>
+                <div id="map-preview-meta" style="font-size:12px;color:var(--ink-muted);">Mukuba Rd, Peaceful Riverside, Kitwe · 2 Beds · 2 Baths · K1,500/day</div>
+              </div>
+              <button type="button" id="map-preview-btn" class="btn-primary-sm" data-prop-id="emca-1">View Suite</button>
+            </div>
+          </div>
+
+          <div class="map-info-panel">
+            <div>
+              <div class="section-eyebrow">Verified Corporate &amp; Diplomatic Corridors</div>
+              <h3 style="margin:4px 0 6px;font-family:var(--font-display);font-size:22px;">Strategic Kitwe &amp; Lusaka Proximity</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+                Direct access to Mukuba Road in Peaceful Riverside (Kitwe) and Lake Road, Zamtel Flats F9 in Ibex Hill / Kabulonga (Lusaka).
+              </p>
+
+              <ul class="distance-list">
+                <li class="distance-item"><span>🎓 <strong>Copperbelt University (Kitwe)</strong></span><span class="distance-time">4 min drive</span></li>
+                <li class="distance-item"><span>🛍 <strong>Nkana Mall &amp; Dining (Kitwe)</strong></span><span class="distance-time">7 min drive</span></li>
+                <li class="distance-item"><span>🏛 <strong>Kitwe City Square (CBD)</strong></span><span class="distance-time">9 min drive</span></li>
+                <li class="distance-item"><span>🛍 <strong>Crossroads Mall (Lusaka)</strong></span><span class="distance-time">Ibex Hill</span></li>
+                <li class="distance-item"><span>🏛 <strong>U.S. Embassy (Lusaka)</strong></span><span class="distance-time">Kabulonga</span></li>
+                <li class="distance-item"><span>✈️ <strong>Airport Shuttle (NLA / LUN)</strong></span><span class="distance-time">On Request</span></li>
+              </ul>
+            </div>
+
+            <div class="maps-cta-stack">
+              <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn-maps-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                Get Directions on Google Maps ↗
+              </a>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="btn-card-map">WhatsApp Us ↗</a>
+                <a href="tel:+260966584650" class="btn-card-map">Call 0966584650</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           WHY GUESTS CHOOSE EMCA HOMES + INTERACTIVE RENT / STAY CALCULATOR
+           ===================================================================== -->
+      <section id="calculator" class="portal-section">
+        <div class="pillars-grid">
+          <!-- Why Guests Choose EMCA Homes -->
+          <div class="pillar-card">
+            <div class="section-eyebrow">Rated 9.7–10/10 by Guests • Superhost Managed</div>
+            <h3>Why Guests Choose EMCA Homes</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary);">
+              Everything you need for a seamless stay, nothing you don’t.
+            </p>
+            <div class="pillar-steps">
+              <div class="pillar-step">
+                <span class="step-num">01</span>
+                <div>
+                  <strong>Better Value for Teams &amp; Families</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary);">Why pay for two or three separate hotel rooms when one private 2- or 3-bedroom apartment gives everyone privacy, a full kitchen, and a shared lounge for less?</div>
+                </div>
+              </div>
+              <div class="pillar-step">
+                <span class="step-num">02</span>
+                <div>
+                  <strong>Built for Work &amp; Rest</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary);">Dedicated workspaces, fast Wi-Fi, and quiet residential surroundings make it easy to take calls by day and recharge in peace at night.</div>
+                </div>
+              </div>
+              <div class="pillar-step">
+                <span class="step-num">03</span>
+                <div>
+                  <strong>Flexible Short or Extended Stays</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary);">Book for a single night, a project week, or a multi-month assignment without locking into rigid long-term residential leases.</div>
+                </div>
+              </div>
+              <div class="pillar-step">
+                <span class="step-num">04</span>
+                <div>
+                  <strong>Zero Surprises at Check-In</strong>
+                  <div style="font-size:13px;color:var(--ink-secondary);">Professionally cleaned, inspected, and maintained between every stay—delivering consistent comfort backed by top guest reviews.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Rent & Extended-Stay Calculator -->
+          <div class="pillar-card">
+            <div class="section-eyebrow">Interactive Renter Tool</div>
+            <h3>EMCA Stay &amp; Lease Estimator</h3>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary);">
+              Estimate daily or monthly stays instantly — extended stays of 30+ days automatically unlock our 18% corporate rate.
+            </p>
+
+            <div class="calc-controls">
+              <div class="calc-field">
+                <label for="calc-tier">Select Residence Tier</label>
+                <select id="calc-tier" class="input-field">
+                  <option value="emca-3">EMCA Spacious Zamtel Flat — Lusaka 2-Bed (K850 / day)</option>
+                  <option value="emca-4">EMCA Haven — Lusaka 3-Bed Duplex (K1,200 / day)</option>
+                  <option value="emca-1" selected>EMCA Homes Flagship Suite 1 — Kitwe (K1,500 / day)</option>
+                  <option value="emca-2">EMCA Homes Flagship Suite 2 — Kitwe (K1,500 / day)</option>
+                </select>
+              </div>
+
+              <div class="calc-field">
+                <label for="calc-nights">
+                  <span>Stay Duration</span>
+                  <span id="calc-nights-label" style="font-family:var(--font-mono);color:var(--emca-green-dark);">14 Days</span>
+                </label>
+                <input id="calc-nights" type="range" min="1" max="90" value="14" />
+              </div>
+
+              <div class="calc-field" style="display:flex;align-items:center;gap:10px;">
+                <input id="calc-shuttle" type="checkbox" style="width:16px;height:16px;accent-color:var(--emca-green);" />
+                <label for="calc-shuttle" style="margin:0;cursor:pointer;font-weight:600;">Include Ndola Airport (NLA) Private Shuttle (+$65)</label>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--emca-green-dark);">Estimated Total</div>
+                <div id="calc-total-usd" class="calc-total">$1,050</div>
+                <div id="calc-total-meta" style="font-size:12px;color:var(--ink-secondary);">≈ K28,350 ZMW · Standard Rate</div>
+              </div>
+              <button type="button" id="calc-book-btn" class="btn-primary-sm">Request Quote</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           WHO WE ARE & OUR MISSION (EMCA CONTENT MODULE)
+           ===================================================================== -->
+      <section id="about" class="portal-section portal-section--warm">
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="section-eyebrow">EMCA Homes · Kitwe &amp; Lusaka</div>
+            <h3>Who We Are</h3>
+            <p style="margin:0 0 12px;font-size:14.5px;font-weight:600;color:var(--ink-primary);">
+              EMCA Homes is a professionally managed serviced apartment brand operating across Zambia’s two key economic corridors—Kitwe and Lusaka.
+            </p>
+            <p style="margin:0;font-size:14px;line-height:1.65;color:var(--ink-secondary);">
+              Whether you are in the Copperbelt for mining and corporate projects or in Lusaka for business and family travel, EMCA Homes eliminates the friction of short- and extended-stay living. Every apartment arrives fully furnished with spacious living areas, equipped kitchens, reliable Wi-Fi, and 24-hour security so you can unpack and get straight to work or rest.
+            </p>
+          </div>
+
+          <div class="pillar-card">
+            <div class="section-eyebrow">Our Purpose</div>
+            <h3>Our Mission</h3>
+            <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:var(--ink-secondary);">
+              To give business travelers, consultants, and families across Zambia spacious, move-in ready apartments that deliver the privacy of home, the reliability of executive hospitality, and honest local pricing—without the compromises of cramped hotel rooms.
+            </p>
+            <ul class="distance-list" style="margin:0;">
+              <li class="distance-item"><span><strong>Cities Covered</strong></span><span class="distance-time">Kitwe &amp; Lusaka</span></li>
+              <li class="distance-item"><span><strong>Daily Rates From</strong></span><span class="distance-time">K850 / Day</span></li>
+              <li class="distance-item"><span><strong>Guest Rating</strong></span><span class="distance-time">9.7–10 / 10</span></li>
+              <li class="distance-item"><span><strong>Floorplans Up To</strong></span><span class="distance-time">228 m²</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           THE EMCA ADVANTAGE (6 COMPETITIVE ADVANTAGES)
+           ===================================================================== -->
+      <section id="advantage" class="portal-section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Competitive Edge</div>
+            <h2 class="section-title">The EMCA Advantage</h2>
+            <p class="section-subtitle">Built for how modern travelers actually live and work.</p>
+          </div>
+        </div>
+
+        <div class="channels-grid">
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">01</span>
+            <h3>Unmatched Living Space</h3>
+            <p>Enjoy generous multi-bedroom layouts—up to 228 m² in Kitwe and 3-bedroom duplex living in Lusaka—giving you separate rooms to work, dine, and unwind.</p>
+          </div>
+
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">02</span>
+            <h3>Transparent Kwacha Pricing</h3>
+            <p>Clear daily rates from K850 to K1,500 with zero hidden booking markups. Book direct and keep more value than USD-priced hotels.</p>
+          </div>
+
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">03</span>
+            <h3>Kitwe &amp; Lusaka Presence</h3>
+            <p>One trusted hospitality standard across both the Copperbelt’s industrial hub and Zambia’s capital city—ideal for repeat corporate travel.</p>
+          </div>
+
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">04</span>
+            <h3>Move-In Ready From Day One</h3>
+            <p>Full kitchens, in-unit laundry, air conditioning, high-speed Wi-Fi, and smart streaming TVs mean zero setup from night one.</p>
+          </div>
+
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">05</span>
+            <h3>Quiet, Connected Locations</h3>
+            <p>Stay in secure residential pockets—Mukuba Road in Riverside, Kitwe (minutes from CBU and Nkana Mall) and Zamtel Flats in Lusaka.</p>
+          </div>
+
+          <div class="channel-card">
+            <span class="step-num" style="margin-bottom:14px;">06</span>
+            <h3>Verified Superhost Standards</h3>
+            <p>Backed by 5 years of Superhost experience, daily housekeeping, private gated parking, and 24-hour security.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TASK 5: EMCA HOMES OFFICIAL PAYMENT METHODS & VERIFICATION NOTICE
+           ===================================================================== -->
+      <section id="payments" class="portal-section portal-section--warm">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Official Verified Billing</div>
+            <h2 class="section-title">EMCA Homes Payment Methods</h2>
+            <p class="section-subtitle">Safe, fast, convenient settlement via Mobile Money, FNB Bank, or Card Networks — backed by official receipt confirmation.</p>
+          </div>
+        </div>
+
+        <div class="payments-grid">
+          <!-- 1. Mobile Money Payment -->
+          <div class="payment-card">
+            <div class="payment-card-head">
+              <h3>Mobile Money Payment</h3>
+              <span class="payment-trust-tag">Instant</span>
+            </div>
+
+            <div class="payment-account-row">
+              <div class="payment-account-info">
+                <span class="pay-badge pay-badge--airtel">Airtel</span>
+                <div>
+                  <div class="payment-provider">Airtel Money</div>
+                  <div class="payment-number">0977503615</div>
+                  <div class="payment-holder">Marie Muteteshe</div>
+                </div>
+              </div>
+              <button type="button" class="copy-mini-btn" data-copy-value="0977503615" data-copy-label="Airtel Money">Copy</button>
+            </div>
+
+            <div class="payment-account-row">
+              <div class="payment-account-info">
+                <span class="pay-badge pay-badge--mtn">MoMo</span>
+                <div>
+                  <div class="payment-provider">MTN MoMo</div>
+                  <div class="payment-number">0969235707</div>
+                  <div class="payment-holder">Aimee Muteteshe</div>
+                </div>
+              </div>
+              <button type="button" class="copy-mini-btn" data-copy-value="0969235707" data-copy-label="MTN MoMo">Copy</button>
+            </div>
+          </div>
+
+          <!-- 2. Bank Payment -->
+          <div class="payment-card">
+            <div class="payment-card-head">
+              <h3>Bank Payment</h3>
+              <span class="payment-trust-tag">Direct Bank</span>
+            </div>
+
+            <div class="payment-account-row">
+              <div class="payment-account-info">
+                <span class="pay-badge pay-badge--fnb">FNB</span>
+                <div>
+                  <div class="payment-provider">FNB Bank · FNB Pay to Call</div>
+                  <div class="payment-number">0977503615</div>
+                  <div class="payment-holder">EMCA Homes Official Account</div>
+                </div>
+              </div>
+              <button type="button" class="copy-mini-btn" data-copy-value="0977503615" data-copy-label="FNB Pay to Call">Copy</button>
+            </div>
+
+            <p style="margin:auto 0 0;font-size:13px;line-height:1.55;color:var(--ink-secondary);">
+              Fast, traceable local bank settlement through FNB Pay to Call — ideal for corporate travel desks and multi-day executive bookings.
+            </p>
+          </div>
+
+          <!-- 3. Card Payments -->
+          <div class="payment-card">
+            <div class="payment-card-head">
+              <h3>Card Payments</h3>
+              <span class="payment-trust-tag">Safe · Fast · Convenient</span>
+            </div>
+
+            <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+              We accept international and local debit &amp; credit cards for seamless check-in:
+            </p>
+
+            <div class="card-networks-row">
+              <!-- VISA Badge -->
+              <span class="card-network-badge" style="color:#1a1f71;">
+                <svg width="34" height="14" viewBox="0 0 48 16" aria-hidden="true"><text x="0" y="13" font-family="Plus Jakarta Sans, sans-serif" font-weight="900" font-style="italic" font-size="16" fill="#1a1f71">VISA</text></svg>
+              </span>
+              <!-- Mastercard Badge -->
+              <span class="card-network-badge">
+                <svg width="24" height="16" viewBox="0 0 28 18" aria-hidden="true">
+                  <circle cx="10" cy="9" r="7.5" fill="#eb001b" />
+                  <circle cx="18" cy="9" r="7.5" fill="#f79e1b" opacity="0.92" />
+                </svg>
+                <span>Mastercard</span>
+              </span>
+              <!-- Zamswitch Badge -->
+              <span class="card-network-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#0f5c2e" />
+                  <path d="M6 8h12l-9 8h9" stroke="#f3e6cc" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Zamswitch</span>
+              </span>
+            </div>
+
+            <div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(15,23,42,0.08);font-size:12.5px;font-weight:700;color:var(--emca-green-dark);">
+              ✓ Safe, Fast &amp; Convenient Point-of-Sale &amp; Direct Settlement
+            </div>
+          </div>
+        </div>
+
+        <!-- Important Verification Notice Banner -->
+        <div class="payment-notice-box">
+          <div>
+            <div class="payment-notice-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Important Payment Notice</span>
+            </div>
+            <ul class="payment-notice-list">
+              <li><span style="color:#f3e6cc;font-weight:800;">•</span><span>Please provide proof of payment after completing your payment transaction.</span></li>
+              <li><span style="color:#f3e6cc;font-weight:800;">•</span><span>Payments are only accepted through the EMCA Homes official details listed above.</span></li>
+              <li><span style="color:#f3e6cc;font-weight:800;">•</span><span>An official receipt will be issued upon confirmation.</span></li>
+            </ul>
+          </div>
+
+          <div class="payment-verify-panel">
+            <div style="font-size:12px;font-weight:700;color:#e2e8f0;">
+              Confirm Payment &amp; Send Proof of Transaction:
+            </div>
+            <div class="payment-call-links">
+              <a href="tel:+260969235707" class="payment-call-pill">📞 0969235707</a>
+              <a href="tel:+260966584658" class="payment-call-pill">📞 0966584658</a>
+            </div>
+            <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="btn-ghost-white" style="text-align:center;">
+              Send Proof of Payment on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TASK 4: EMCA HOMES CONTACT DETAILS & OFFICIAL SOCIAL PLATFORM LOGOS
+           ===================================================================== -->
+      <section id="connect" class="portal-section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Direct Concierge &amp; Verified Channels</div>
+            <h2 class="section-title">Contact EMCA Homes</h2>
+            <p class="section-subtitle">Reach our Kitwe &amp; Lusaka hosting desk directly by email, phone, WhatsApp, or any of our official verified platforms.</p>
+          </div>
+        </div>
+
+        <!-- Direct Contact Details Row -->
+        <div class="contact-strip-grid">
+          <div class="contact-detail-card">
+            <div class="contact-detail-main">
+              <span class="contact-icon-box contact-icon-box--mail">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div>
+                <div class="contact-meta-label">Official Email</div>
+                <a href="mailto:emcafinance2021@gmail.com" class="contact-meta-val">emcafinance2021@gmail.com</a>
+              </div>
+            </div>
+            <button type="button" class="copy-mini-btn" data-copy-value="emcafinance2021@gmail.com" data-copy-label="Email">Copy</button>
+          </div>
+
+          <div class="contact-detail-card">
+            <div class="contact-detail-main">
+              <span class="contact-icon-box contact-icon-box--phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div>
+                <div class="contact-meta-label">Direct Phone</div>
+                <a href="tel:+260966584650" class="contact-meta-val">0966584650</a>
+              </div>
+            </div>
+            <button type="button" class="copy-mini-btn" data-copy-value="0966584650" data-copy-label="Phone">Copy</button>
+          </div>
+
+          <div class="contact-detail-card">
+            <div class="contact-detail-main">
+              <span class="contact-icon-box contact-icon-box--wa">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+              </span>
+              <div>
+                <div class="contact-meta-label">Official WhatsApp</div>
+                <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="contact-meta-val">+260 96 9235707</a>
+              </div>
+            </div>
+            <button type="button" class="copy-mini-btn" data-copy-value="+260 96 9235707" data-copy-label="WhatsApp">Copy</button>
+          </div>
+        </div>
+
+        <!-- 5 Official Social & Maps Platform Cards with Branded Multi-Color Logos -->
+        <div class="social-platform-grid">
+          <!-- Google Maps Official Branded Emblem -->
+          <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-logo-emblem" style="background:#ffffff;border:1px solid rgba(15,23,42,0.1);">
+              <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z" fill="#34a853"/>
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84L12 9V2z" fill="#ea4335"/>
+                <path d="M12 2v7l5.59 4.84C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z" fill="#4285f4"/>
+                <path d="M6.41 13.84c.95 1.54 2.2 2.86 3.16 4.4L12 9l-5.59 4.84z" fill="#fbbc04"/>
+                <circle cx="12" cy="9" r="3" fill="#ffffff"/>
+              </svg>
+            </div>
+            <h4>Google Maps</h4>
+            <p>Verified GPS pin, directions &amp; guest reviews.</p>
+            <span class="platform-status-pill" style="color:#0f5c2e;">Open Pin ↗</span>
+          </a>
+
+          <!-- Facebook Official Branded Emblem -->
+          <a href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-logo-emblem" style="background:linear-gradient(135deg,#1877f2 0%,#0b5ed7 100%);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+              </svg>
+            </div>
+            <h4>Facebook</h4>
+            <p>Photos, announcements &amp; direct page messaging.</p>
+            <span class="platform-status-pill" style="color:#1877f2;">Visit Page ↗</span>
+          </a>
+
+          <!-- TikTok Official Branded Emblem -->
+          <a href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-logo-emblem" style="background:#0a0a0c;">
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#25f4ee" transform="translate(-0.7,-0.6)"/>
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#fe2c55" transform="translate(0.7,0.6)"/>
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" fill="#ffffff"/>
+              </svg>
+            </div>
+            <h4>TikTok</h4>
+            <p>Walkthrough video tours of our Kitwe &amp; Lusaka suites.</p>
+            <span class="platform-status-pill">Watch Tours ↗</span>
+          </a>
+
+          <!-- WhatsApp Official Branded Emblem -->
+          <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-logo-emblem" style="background:linear-gradient(135deg,#25d366 0%,#128c7e 100%);">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.8 14.08c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+            </div>
+            <h4>WhatsApp</h4>
+            <p>Instant booking inquiries &amp; payment confirmations.</p>
+            <span class="platform-status-pill" style="color:#128c7e;">Chat Direct ↗</span>
+          </a>
+
+          <!-- Telegram Official Branded Emblem (EMCA Homes Support Bot) -->
+          <a href="https://t.me/EMCAHomesBot" target="_blank" rel="noopener noreferrer" class="platform-card">
+            <div class="platform-logo-emblem" style="background:linear-gradient(135deg,#2aabee 0%,#229ed9 100%);">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+              </svg>
+            </div>
+            <h4>Telegram Bot</h4>
+            <p>24/7 EMCA Homes Telegram customer support agent.</p>
+            <span class="platform-status-pill" style="color:#0284c7;">Open Support Bot ↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Structured Footer -->
+    <footer class="portal-footer">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <span class="brand-mark" style="width:42px;height:42px;">
+              <img src="assets/logo.jpg" alt="EMCA Homes Logo" class="brand-logo-img" />
+            </span>
+            <strong style="font-family:var(--font-display);font-size:19px;color:#ffffff;">EMCA Homes</strong>
+          </div>
+          <p style="font-size:13px;line-height:1.6;margin:0 0 12px;color:#94a3b8;">
+            Move-in ready executive apartments across Kitwe &amp; Lusaka, Zambia. Direct email: <a href="mailto:emcafinance2021@gmail.com" style="color:#f8fafc;">emcafinance2021@gmail.com</a> · Tel: <a href="tel:+260966584650" style="color:#f8fafc;">0966584650</a> · WhatsApp: <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" style="color:#f8fafc;">+260 96 9235707</a>.
+          </p>
+          <div class="social-quick-links">
+            <a class="social-icon-link social-icon-link--fb" href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a class="social-icon-link social-icon-link--tt" href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a class="social-icon-link social-icon-link--maps" href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+            <a class="social-icon-link" href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a class="social-icon-link" href="https://t.me/EMCAHomesBot" target="_blank" rel="noopener noreferrer">Telegram Bot ↗</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Kitwe &amp; Lusaka Locations</h4>
+          <ul class="footer-links">
+            <li><a href="#listings" data-quick-filter="riverside">Peaceful Riverside (Kitwe)</a></li>
+            <li><a href="#listings" data-quick-filter="lusaka">Ibex Hill / Kabulonga (Lusaka)</a></li>
+            <li><a href="#listings" data-quick-filter="cbu">Near Copperbelt Univ. (CBU)</a></li>
+            <li><a href="#listings" data-quick-filter="corporate">Corporate Ready Suites</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Renter Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#calculator">Stay &amp; Rent Calculator</a></li>
+            <li><a href="#neighborhood-map">Interactive Map &amp; Pins</a></li>
+            <li><a href="#listings">Browse All 4 Residences</a></li>
+            <li><a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer">GPS Directions ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Official Channels</h4>
+          <ul class="footer-links">
+            <li><a href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer">Facebook Official Page ↗</a></li>
+            <li><a href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer">TikTok Video Walkthroughs ↗</a></li>
+            <li><a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer">Google Maps Verified Pin ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EMCA Homes · Kitwe &amp; Lusaka, Republic of Zambia. Equal Housing Opportunity.</span>
+        <span>Connected to Facebook, TikTok &amp; Google Maps</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       PROPERTY DETAIL & BOOKING MODAL
+       ===================================================================== -->
+  <div id="property-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-prop-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="property-modal" aria-label="Close modal">✕</button>
+      <div class="modal-gallery">
+        <img id="modal-ambient-bg" class="modal-ambient-bg" src="" alt="" aria-hidden="true" />
+        <img id="modal-main-img" class="modal-main-img" src="assets/hero.jpg" alt="Property view" />
+        <button type="button" id="modal-prev-btn" class="modal-nav-btn modal-nav-btn--prev" aria-label="Previous photo">‹</button>
+        <button type="button" id="modal-next-btn" class="modal-nav-btn modal-nav-btn--next" aria-label="Next photo">›</button>
+        <span id="modal-photo-counter" class="modal-photo-counter">1 / 4 · Exterior</span>
+      </div>
+      <div class="modal-thumbs" id="modal-thumbs"></div>
+      <div class="modal-body">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div id="modal-prop-badge" class="section-eyebrow">EMCA Flagship</div>
+            <h2 id="modal-prop-title" style="margin:0 0 4px;font-family:var(--font-display);font-size:24px;">EMCA Homes Suite</h2>
+            <div id="modal-prop-address" style="font-size:13px;color:var(--ink-muted);">Kitwe, Zambia</div>
+          </div>
+          <div style="text-align:right;">
+            <div id="modal-prop-price" style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--emca-green-dark);">$75 / night</div>
+            <div id="modal-prop-monthly" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);">$1,650 / month</div>
+          </div>
+        </div>
+
+        <p id="modal-prop-desc" style="font-size:14px;color:var(--ink-secondary);margin:14px 0;"></p>
+
+        <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--ink-primary);letter-spacing:0.06em;">Included Residence Amenities</div>
+        <div id="modal-amenities" class="amenity-grid"></div>
+
+        <!-- Direct Connected Links + Share Suite inside Modal -->
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+          <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn-card-map">📍 Open on Google Maps ↗</a>
+          <a href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer" class="btn-card-map">📘 Message on Facebook ↗</a>
+          <a href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer" class="btn-card-map">🎬 Watch TikTok Tour ↗</a>
+          <button type="button" id="modal-share-btn" class="btn-card-map">🔗 Copy Suite Details</button>
+        </div>
+
+        <!-- Tour / Reservation Inquiry Form -->
+        <form id="booking-form" class="form-grid" style="padding-top:16px;border-top:1px solid var(--border-hairline);">
+          <div style="font-weight:700;font-size:15px;">Reserve or Schedule a Private Viewing</div>
+          <div class="booking-trust-strip">
+            <span>✓ Direct Kwacha Rate</span>
+            <span>✓ Zero Hidden Fees</span>
+            <span>✓ Official Receipt Issued</span>
+          </div>
+          <div class="form-row-2">
+            <input type="text" required maxlength="100" autocomplete="name" class="input-field" placeholder="Full Name" id="book-name" />
+            <input type="text" required maxlength="120" autocomplete="tel" class="input-field" placeholder="Email or Phone / WhatsApp" id="book-contact" />
+          </div>
+          <div class="form-row-2">
+            <input type="date" required class="input-field" id="book-checkin" />
+            <select class="input-field" id="book-stay-type">
+              <option value="Short Stay (1–14 Days)">Short Stay (1–14 Days)</option>
+              <option value="Extended Stay (30+ Days · 18% Off)">Extended Stay (30+ Days · 18% Off)</option>
+              <option value="Long-Term Lease (6–12 Months)">Long-Term Lease (6–12 Months)</option>
+              <option value="In-Person / Video Tour">In-Person / Video Tour</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-card-primary" style="padding:12px;">Confirm Inquiry &amp; Send Direct</button>
+          <div id="booking-handoff-box" class="booking-handoff-box" aria-live="polite">
+            <div style="font-size:13px;font-weight:700;color:#f3e6cc;">✓ Inquiry Prepared — Send Instantly to Our Hosting Desk:</div>
+            <div id="booking-handoff-summary" style="font-size:12px;color:#cbd5e1;line-height:1.5;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="booking-wa-link" href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="btn-white-pill">Send on WhatsApp ↗</a>
+              <a href="https://t.me/EMCAHomesBot" target="_blank" rel="noopener noreferrer" class="btn-ghost-white">Open Telegram Bot ↗</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-out Navigation Menu Drawer -->
+  <div id="menu-drawer" class="drawer-backdrop">
+    <div class="drawer-panel drawer-panel--left">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-family:var(--font-display);font-size:20px;color:var(--emca-green-dark);">EMCA Homes</strong>
+        <button type="button" class="btn-outline-sm" data-close-drawer="menu-drawer" aria-label="Close menu">✕</button>
+      </div>
+      <div style="display:grid;gap:8px;border-top:1px solid var(--border-hairline);padding-top:14px;">
+        <a href="#listings" class="nav-link" data-close-drawer="menu-drawer">Explore Kitwe &amp; Lusaka Apartments</a>
+        <a href="#neighborhood-map" class="nav-link" data-close-drawer="menu-drawer">3D Portfolio Map</a>
+        <a href="#calculator" class="nav-link" data-close-drawer="menu-drawer">Stay &amp; Lease Estimator</a>
+        <a href="#payments" class="nav-link" data-close-drawer="menu-drawer">Official Payment Methods</a>
+        <a href="#connect" class="nav-link" data-close-drawer="menu-drawer">Contact &amp; Social Channels</a>
+      </div>
+      <div style="border-top:1px solid var(--border-hairline);padding-top:14px;display:grid;gap:8px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Connected Official Links</div>
+        <a href="https://wa.me/260969235707" target="_blank" rel="noopener noreferrer" class="btn-card-map">💬 WhatsApp +260 96 9235707 ↗</a>
+        <a href="https://web.facebook.com/share/1Ca61PzMwe/" target="_blank" rel="noopener noreferrer" class="btn-card-map">📘 EMCA Homes Facebook ↗</a>
+        <a href="https://vm.tiktok.com/ZS9PrUx9PFWeW-E5DRx/" target="_blank" rel="noopener noreferrer" class="btn-card-map">🎬 EMCA Homes TikTok ↗</a>
+        <a href="https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb" target="_blank" rel="noopener noreferrer" class="btn-card-map">📍 EMCA Homes Google Maps ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Draggable EMCA Homes Telegram Customer Support Bot Widget (Left Side) -->
+  <a
+    id="telegram-float-widget"
+    class="tg-float-widget"
+    href="https://t.me/EMCAHomesBot"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with EMCA Homes Telegram Customer Support Bot (drag to reposition)"
+    title="Chat with EMCA Homes Support Bot on Telegram (Drag to move)"
+  >
+    <span class="tg-float-icon-wrap" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+      </svg>
+      <span class="tg-float-online-dot"></span>
+    </span>
+    <span class="tg-float-copy">
+      <span class="tg-float-title">EMCA Support Bot</span>
+      <span class="tg-float-sub">Telegram · Live Agent ↗</span>
+    </span>
+  </a>
+
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
