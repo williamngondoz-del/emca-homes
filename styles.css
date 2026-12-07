@@ -83,9 +83,17 @@ a {
   text-decoration: none;
 }
 
+::selection {
+  background: #d1fae5;
+  color: #064e3b;
+}
+
 /* ==========================================================================
-   TEPUSOLUTIONS.COM — SPARK FLASHES SCREEN ANIMATION ONLY
-   (home-particles + home-sweep + Canvas Spark Glints)
+   EMCA HOMES — SIGNATURE ARCHITECTURAL AMBIENT MOTION (EMERALD & PEARL)
+   1. Whisper-Soft Breathing Emerald Edge Aurora (emca-aurora)
+   2. Dual-Axis Blueprint Micro-Grid & Emerald Constellation Drift (tepu-particles)
+   3. Counter-Balanced Emerald Architectural Orbit Arcs (home-orbit-a / home-orbit-b)
+   4. Silky Prismatic Emerald-Glass Light Sheen (tepu-sweep)
    ========================================================================== */
 .tepu-flash-layer {
   position: fixed;
@@ -96,52 +104,119 @@ a {
   transition: opacity 0.35s ease;
 }
 
-/* Achromatic Architectural Micro-Dot Drift (Monochrome — Zero Color Pops) */
-.tepu-particles {
+/* Layer 1: Whisper-Soft Breathing Emerald Corner Light Fields (Center Kept Pure & Clear) */
+.emca-aurora {
   position: absolute;
-  inset: -40px;
-  background-image:
-    radial-gradient(circle, rgba(15, 23, 42, 0.11) 1.15px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.72) 1.25px, transparent 1.8px),
-    radial-gradient(circle, rgba(100, 116, 139, 0.1) 1.05px, transparent 1.5px);
-  background-size: 64px 64px, 98px 98px, 128px 128px;
-  background-position: 0 0, 24px 36px, 60px 12px;
-  mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.22) 35%, rgba(0, 0, 0, 0.22) 65%, rgba(0, 0, 0, 0.55) 100%);
-  -webkit-mask-image: linear-gradient(110deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.22) 35%, rgba(0, 0, 0, 0.22) 65%, rgba(0, 0, 0, 0.55) 100%);
-  animation: tepu-home-particles 18s linear infinite;
-  opacity: 0.65;
+  inset: -6%;
+  background:
+    radial-gradient(460px circle at 94% 8%, rgba(16, 185, 129, 0.085) 0%, rgba(22, 122, 62, 0.025) 48%, transparent 74%),
+    radial-gradient(420px circle at 6% 92%, rgba(22, 122, 62, 0.075) 0%, rgba(16, 185, 129, 0.02) 48%, transparent 74%);
+  animation: emca-aurora-breathe 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 
-/* Pure Achromatic Architectural Light Sweep (Zero Color Tint) */
+/* Layer 2: Dual-Axis Architectural Blueprint Micro-Grid + Emerald & Pearl Dot Drift */
+.tepu-particles {
+  position: absolute;
+  inset: -48px;
+  background-image:
+    radial-gradient(circle, rgba(16, 185, 129, 0.24) 1.15px, transparent 1.7px),
+    radial-gradient(circle, rgba(15, 23, 42, 0.085) 1.05px, transparent 1.6px),
+    linear-gradient(90deg, transparent 49.6%, rgba(22, 122, 62, 0.036) 50%, transparent 50.4%),
+    linear-gradient(180deg, transparent 49.6%, rgba(22, 122, 62, 0.028) 50%, transparent 50.4%);
+  background-size: 68px 68px, 112px 112px, 96px 96px, 96px 96px;
+  background-position: 0 0, 28px 40px, 0 0, 0 0;
+  /* Edge-weighted architectural mask: keeps central reading column crystal clear */
+  mask-image: radial-gradient(ellipse 64% 60% at 50% 50%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.95) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 64% 60% at 50% 50%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.78) 82%, rgba(0, 0, 0, 0.95) 100%);
+  animation: tepu-home-particles 26s linear infinite;
+  opacity: 0.56;
+}
+
+/* Layer 3: Counter-Balanced Delicate Emerald Architectural Orbits */
+.home-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 122, 62, 0.14);
+  outline: 1px dashed rgba(16, 185, 129, 0.08);
+  outline-offset: -18px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.home-orbit::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--emca-green-bright);
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.16),
+    0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+.home-orbit-a {
+  width: 480px;
+  height: 480px;
+  top: -175px;
+  right: -175px;
+  animation: home-orbit-spin 44s linear infinite;
+}
+
+.home-orbit-b {
+  width: 340px;
+  height: 340px;
+  bottom: -155px;
+  left: -145px;
+  border-color: rgba(22, 122, 62, 0.1);
+  animation: home-orbit-spin 56s linear infinite reverse;
+}
+
+.home-orbit-b::before {
+  width: 6px;
+  height: 6px;
+  top: -3px;
+  margin-left: -3px;
+  opacity: 0.75;
+}
+
+/* Layer 4: Silky Prismatic Emerald-and-Pearl Diagonal Sheen */
 .tepu-sweep {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    112deg,
-    transparent 36%,
-    rgba(226, 232, 240, 0.06) 45%,
-    rgba(255, 255, 255, 0.26) 50%,
-    rgba(226, 232, 240, 0.06) 55%,
-    transparent 64%
+    114deg,
+    transparent 39%,
+    rgba(16, 185, 129, 0.032) 47.5%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(16, 185, 129, 0.032) 52.5%,
+    transparent 61%
   );
-  transform: translateX(-85%);
-  animation: tepu-home-sweep 10s ease-in-out infinite;
-  mix-blend-mode: screen;
+  transform: translateX(-90%);
+  animation: tepu-home-sweep 15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-.tepu-spark-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+@keyframes emca-aurora-breathe {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate3d(-14px, 10px, 0) scale(1.06);
+    opacity: 1;
+  }
 }
 
 @keyframes tepu-home-particles {
   0% {
-    background-position: 0 0, 24px 36px, 60px 12px;
+    background-position: 0 0, 28px 40px, 0 0, 0 0;
   }
   100% {
-    background-position: 136px 204px, -199px 132px, 118px -118px;
+    background-position: 136px 204px, -224px 112px, 96px 96px, 0 96px;
   }
 }
 
@@ -150,18 +225,42 @@ a {
     transform: translateX(-90%);
     opacity: 0;
   }
-  18% {
-    opacity: 0.72;
+  20% {
+    opacity: 0.65;
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.85;
   }
-  82% {
-    opacity: 0.72;
+  80% {
+    opacity: 0.65;
   }
   100% {
     transform: translateX(90%);
     opacity: 0;
+  }
+}
+
+@keyframes home-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-orbit-a {
+    width: 260px;
+    height: 260px;
+    top: -105px;
+    right: -105px;
+  }
+  .home-orbit-b {
+    width: 200px;
+    height: 200px;
+    bottom: -95px;
+    left: -95px;
   }
 }
 
@@ -170,17 +269,10 @@ body.tepu-off .tepu-flash-layer {
 }
 
 body.fx-vivid .tepu-particles {
-  opacity: 0.82;
+  opacity: 0.72;
 }
-body.fx-vivid .tepu-sweep {
-  background: linear-gradient(
-    112deg,
-    transparent 34%,
-    rgba(226, 232, 240, 0.09) 45%,
-    rgba(255, 255, 255, 0.4) 50%,
-    rgba(226, 232, 240, 0.09) 55%,
-    transparent 66%
-  );
+body.fx-vivid .home-orbit {
+  border-color: rgba(22, 122, 62, 0.24);
 }
 
 /* ==========================================================================
@@ -555,18 +647,20 @@ body.fx-vivid .tepu-sweep {
     );
 }
 
-/* Pure Achromatic Architectural Glass Sheen */
+/* Subtle EMCA Homes Crisp White & Emerald Glass Sheen */
 .hero-flash-accent {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    115deg,
+    112deg,
     transparent 38%,
-    rgba(255, 255, 255, 0.08) 50%,
+    rgba(16, 185, 129, 0.05) 47%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(16, 185, 129, 0.05) 53%,
     transparent 62%
   );
-  transform: translateX(-100%);
-  animation: tepu-home-sweep 10s ease-in-out infinite;
+  transform: translateX(-85%);
+  animation: tepu-home-sweep 13s ease-in-out infinite;
   pointer-events: none;
 }
 
@@ -931,7 +1025,7 @@ body.fx-vivid .tepu-sweep {
 }
 
 .portal-section--warm {
-  background: #f8f8f6;
+  background: linear-gradient(180deg, #f8faf8 0%, #f4f7f5 100%);
 }
 
 .section-header {
@@ -948,7 +1042,7 @@ body.fx-vivid .tepu-sweep {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #64748b;
+  color: var(--emca-green-dark);
   margin-bottom: 6px;
 }
 
@@ -997,14 +1091,15 @@ body.fx-vivid .tepu-sweep {
 }
 
 .filter-pill:hover {
-  border-color: var(--ink-primary);
-  color: var(--ink-primary);
+  border-color: var(--emca-green);
+  color: var(--emca-green-dark);
 }
 
 .filter-pill.active {
-  background: #111827;
-  border-color: #111827;
+  background: linear-gradient(135deg, #0f172a 0%, #113b25 100%);
+  border-color: #113b25;
   color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 92, 46, 0.18);
 }
 
 .sort-wrap {
@@ -1035,26 +1130,31 @@ body.fx-vivid .tepu-sweep {
 
 .property-card {
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.085);
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.035),
+    0 12px 28px -14px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.28s ease;
 }
 
 .property-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
-  border-color: rgba(15, 23, 42, 0.2);
+  box-shadow:
+    0 22px 46px -12px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(22, 122, 62, 0.14);
+  border-color: rgba(22, 122, 62, 0.32);
 }
 
 .property-media {
   position: relative;
   height: 292px;
   overflow: hidden;
-  background: linear-gradient(180deg, #eef2f5 0%, #f8fafc 100%);
+  background: linear-gradient(180deg, #e7eee9 0%, #f4f7f5 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   cursor: pointer;
 }
 
@@ -1062,8 +1162,8 @@ body.fx-vivid .tepu-sweep {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 30%;
-  background: linear-gradient(180deg, rgba(9, 13, 18, 0.28) 0%, transparent 100%);
+  height: 28%;
+  background: linear-gradient(180deg, rgba(11, 18, 24, 0.34) 0%, transparent 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1072,8 +1172,8 @@ body.fx-vivid .tepu-sweep {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 46%;
-  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.34) 76%, rgba(255, 255, 255, 0.14) 100%);
+  height: 44%;
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 18, 24, 0.22) 55%, rgba(11, 18, 24, 0.54) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1082,7 +1182,8 @@ body.fx-vivid .tepu-sweep {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 46%;
+  object-position: center 48%;
+  filter: contrast(1.015) saturate(1.02);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
@@ -1299,48 +1400,188 @@ body.fx-vivid .tepu-sweep {
 }
 
 /* ==========================================================================
-   INTERACTIVE KITWE RIVERSIDE MAP & GOOGLE MAPS CONNECTOR
+   PHOTOREALISTIC 3D ARCHITECTURAL PORTFOLIO MAP (ZERO IDLE ANIMATION)
    ========================================================================== */
 .map-split {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.52fr 1fr;
   gap: 24px;
   align-items: stretch;
 }
 
 .interactive-map-card {
   position: relative;
-  background: linear-gradient(155deg, #dce5e1 0%, #e7ece9 52%, #d9e2de 100%);
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 20px;
   overflow: hidden;
-  min-height: 468px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 34px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.09);
 }
 
-.map-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+/* Top Architectural Header Strip (Cleanly Framed Above the 3D Render) */
+.map-hud-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  background: #0f1419;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 5;
 }
 
 .map-zone-pill {
-  position: absolute;
-  top: 14px;
-  padding: 5px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(8px);
-  color: #f8fafc;
-  font-size: 10.5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  z-index: 4;
-  pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
 }
 
+.map-zone-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emca-green-bright);
+}
+
+.map-corridor-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.map-corridor-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.map-corridor-btn:hover {
+  color: #ffffff;
+}
+
+.map-corridor-btn.active {
+  background: var(--emca-green);
+  color: #ffffff;
+}
+
+/* Photorealistic 16:9 3D Masterplan Viewport */
+.map-3d-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #f6f7f6;
+  overflow: hidden;
+}
+
+.map-3d-render-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Corridor Focus Curtains (Zero Idle Animation — Only Active on Filter Click) */
+.map-corridor-mask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: rgba(248, 250, 252, 0.68);
+  backdrop-filter: grayscale(0.75);
+  -webkit-backdrop-filter: grayscale(0.75);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 2;
+}
+
+.map-corridor-mask--kitwe {
+  left: 0;
+}
+
+.map-corridor-mask--lusaka {
+  right: 0;
+}
+
+.interactive-map-card[data-corridor='kitwe'] .map-corridor-mask--lusaka,
+.interactive-map-card[data-corridor='lusaka'] .map-corridor-mask--kitwe {
+  opacity: 1;
+}
+
+.interactive-map-card[data-corridor='kitwe'] [data-city='lusaka'],
+.interactive-map-card[data-corridor='kitwe'] .map-zone-pill--lusaka {
+  opacity: 0.28;
+}
+
+.interactive-map-card[data-corridor='lusaka'] [data-city='kitwe'],
+.interactive-map-card[data-corridor='lusaka'] .map-zone-pill--kitwe {
+  opacity: 0.28;
+}
+
+/* Static Road & River Infrastructure Labels */
+.map-road-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.2s ease;
+}
+
+.map-river-label {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(22deg);
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(12, 74, 110, 0.72);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  color: #e0f2fe;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.2s ease;
+}
+
+/* 3D Residence Price Pins (Positioned Directly Over Each 3D Villa/Apartment) */
 .map-pin-btn {
   position: absolute;
   transform: translate(-50%, -100%);
@@ -1348,15 +1589,17 @@ body.fx-vivid .tepu-sweep {
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  padding: 7px 12px 6px;
+  padding: 6px 11px 5px;
   border-radius: 10px;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  background: #0f172a;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background: rgba(15, 20, 25, 0.92);
   color: #ffffff;
-  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.32), 0 2px 6px rgba(15, 23, 42, 0.2);
+  box-shadow:
+    0 10px 22px rgba(15, 23, 42, 0.36),
+    0 2px 6px rgba(15, 23, 42, 0.22);
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
-  z-index: 4;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+  z-index: 5;
   text-align: center;
   line-height: 1.15;
 }
@@ -1371,22 +1614,22 @@ body.fx-vivid .tepu-sweep {
   height: 0;
   border-left: 6px solid transparent;
   border-right: 6px solid transparent;
-  border-top: 7px solid #0f172a;
+  border-top: 7px solid rgba(15, 20, 25, 0.92);
   transition: border-top-color 0.18s ease;
 }
 
 .map-pin-price {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  color: #f3e6cc;
+  color: #86efac;
   letter-spacing: -0.01em;
 }
 
 .map-pin-name {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  color: rgba(248, 250, 252, 0.88);
+  color: rgba(248, 250, 252, 0.94);
   white-space: nowrap;
 }
 
@@ -1394,7 +1637,9 @@ body.fx-vivid .tepu-sweep {
 .map-pin-btn.active {
   background: var(--emca-green-dark);
   transform: translate(-50%, -106%);
-  box-shadow: 0 14px 28px rgba(15, 92, 46, 0.36);
+  box-shadow:
+    0 14px 28px rgba(15, 92, 46, 0.42),
+    0 0 0 2.5px rgba(255, 255, 255, 0.9);
   z-index: 6;
 }
 
@@ -1407,86 +1652,180 @@ body.fx-vivid .tepu-sweep {
   color: #ffffff;
 }
 
+/* Crisp Architectural Landmark Badges */
 .map-landmark-tag {
   position: absolute;
   transform: translate(-50%, -50%);
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  font-size: 10.5px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  font-size: 10px;
   font-weight: 700;
-  color: #1e293b;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
   pointer-events: none;
   white-space: nowrap;
-  z-index: 3;
+  z-index: 4;
+  transition: opacity 0.2s ease;
 }
 
+.map-landmark-dist {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--emca-green-dark);
+  padding: 1px 5px;
+  border-radius: 9999px;
+  background: #e8f6ee;
+}
+
+/* Clean Bottom Selected Residence Bar (Docked Below 3D Render — Never Covers the Map) */
 .map-floating-card {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  right: 14px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-hairline);
-  border-radius: 12px;
-  padding: 12px 14px;
+  background: #ffffff;
+  border-top: 1px solid var(--border-hairline);
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  box-shadow: var(--shadow-md);
-  z-index: 4;
+  gap: 14px;
+  z-index: 5;
 }
 
+.map-floating-copy {
+  min-width: 0;
+}
+
+.map-floating-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--emca-green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.map-floating-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--emca-green-bright);
+}
+
+.map-floating-title {
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+  margin-top: 1px;
+}
+
+.map-floating-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Right-Hand International Landmarks & Proximity Panel */
 .map-info-panel {
   background: #ffffff;
   border: 1px solid var(--border-hairline);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+
+.landmark-group-label {
+  margin: 16px 0 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--emca-green-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landmark-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-hairline);
 }
 
 .distance-list {
   list-style: none;
   padding: 0;
-  margin: 16px 0 20px;
+  margin: 0 0 8px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .distance-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 12px;
-  border-radius: 8px;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
   background: var(--bg-subtle);
   border: 1px solid var(--border-hairline);
   font-size: 13px;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.distance-item:hover {
+  background: #ffffff;
+  border-color: rgba(22, 122, 62, 0.3);
+}
+
+.distance-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.distance-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e8f6ee;
+  color: var(--emca-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .distance-item strong {
   color: var(--ink-primary);
+  font-weight: 700;
 }
 
 .distance-time {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--emca-green-dark);
+  background: #e8f6ee;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
 }
 
 .maps-cta-stack {
   display: grid;
   gap: 10px;
+  margin-top: 16px;
 }
 
 .btn-maps-primary {
@@ -1495,7 +1834,7 @@ body.fx-vivid .tepu-sweep {
   justify-content: center;
   gap: 8px;
   padding: 12px 18px;
-  border-radius: 10px;
+  border-radius: 11px;
   background: #111827;
   color: #ffffff;
   font-size: 13.5px;
@@ -1823,24 +2162,38 @@ body.fx-vivid .tepu-sweep {
 
 .modal-gallery {
   position: relative;
-  height: 360px;
-  background: linear-gradient(135deg, #f6f4ef 0%, #e8f0eb 100%);
+  height: 376px;
+  background: linear-gradient(145deg, #eef3f0 0%, #e5ede8 52%, #edf2ee 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 56px;
+  padding: 18px 56px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
 }
 
+.modal-gallery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 78% 82% at 50% 50%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(15, 23, 42, 0.18) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
 .modal-ambient-bg {
   position: absolute;
-  inset: -24px;
-  width: calc(100% + 48px);
-  height: calc(100% + 48px);
+  inset: -32px;
+  width: calc(100% + 64px);
+  height: calc(100% + 64px);
   object-fit: cover;
-  filter: blur(26px) saturate(1.12) brightness(1.04);
-  opacity: 0.36;
+  filter: blur(34px) saturate(1.18) brightness(1.02);
+  opacity: 0.46;
+  transform: scale(1.04);
   pointer-events: none;
 }
 
@@ -1852,9 +2205,12 @@ body.fx-vivid .tepu-sweep {
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
-  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 20px 46px rgba(15, 23, 42, 0.22),
+    0 4px 12px rgba(15, 23, 42, 0.09);
+  background: #f8faf9;
 }
 
 .modal-nav-btn {
@@ -1904,10 +2260,12 @@ body.fx-vivid .tepu-sweep {
 .modal-thumbs {
   display: flex;
   gap: 10px;
-  padding: 10px 20px;
-  background: var(--bg-warm);
+  padding: 10px 20px 12px;
+  background: #f5f8f6;
   border-bottom: 1px solid var(--border-hairline);
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 122, 62, 0.35) transparent;
 }
 
 .modal-thumb-btn {
@@ -1917,10 +2275,10 @@ body.fx-vivid .tepu-sweep {
   gap: 4px;
   padding: 3px;
   border: 2px solid transparent;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 0.72;
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
@@ -1930,13 +2288,15 @@ body.fx-vivid .tepu-sweep {
   opacity: 1;
   border-color: var(--emca-green);
   background: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 122, 62, 0.12);
 }
 
 .modal-thumb {
-  width: 72px;
-  height: 50px;
-  border-radius: 5px;
+  width: 74px;
+  height: 52px;
+  border-radius: 6px;
   object-fit: cover;
+  object-position: center 46%;
   display: block;
 }
 
@@ -1944,6 +2304,7 @@ body.fx-vivid .tepu-sweep {
   font-size: 10.5px;
   font-weight: 600;
   color: var(--ink-secondary);
+  white-space: nowrap;
 }
 
 .modal-body {
@@ -2559,32 +2920,45 @@ body.fx-vivid .tepu-sweep {
     padding: 40px 16px 24px;
   }
   .interactive-map-card {
-    min-height: 410px;
+    min-height: auto;
+  }
+  .map-hud-bar {
+    padding: 9px 10px;
+    justify-content: center;
   }
   .map-zone-pill {
-    font-size: 9px;
-    padding: 4px 8px;
-    top: 10px;
+    display: none;
+  }
+  .map-corridor-btn {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+  .map-road-label,
+  .map-river-label {
+    display: none;
   }
   .map-pin-btn {
-    padding: 5px 8px 4px;
-    border-radius: 8px;
+    padding: 4px 7px 3px;
+    border-radius: 7px;
   }
   .map-pin-price {
-    font-size: 10.5px;
+    font-size: 9.5px;
   }
   .map-pin-name {
-    font-size: 8.5px;
+    font-size: 8px;
   }
   .map-landmark-tag {
-    font-size: 9px;
-    padding: 3px 6px;
+    font-size: 8.5px;
+    padding: 2px 6px;
+  }
+  .map-landmark-dist {
+    display: none;
   }
   .map-floating-card {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 12px 14px;
   }
   .form-row-2 {
     grid-template-columns: 1fr;
@@ -2627,119 +3001,491 @@ body.fx-vivid .tepu-sweep {
 }
 
 /* ==========================================================================
-   FLOATING DRAGGABLE TELEGRAM SUPPORT BOT WIDGET (LEFT SIDE)
+   CUSTOM EMCA SUPPORT BOT HUB (DRAGGABLE LAUNCHER + DUAL-BOT POP-OUT)
    ========================================================================== */
-.tg-float-widget {
+.emca-support-hub {
   position: fixed;
   left: 22px;
-  bottom: 26px;
-  z-index: 48;
+  bottom: 24px;
+  z-index: 52;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-sans);
+}
+
+/* Floating Pill Launcher */
+.emca-support-launcher {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  padding: 8px 17px 8px 8px;
+  padding: 7px 14px 7px 7px;
   border-radius: 9999px;
-  background: rgba(15, 20, 26, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 20, 25, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  text-decoration: none;
   box-shadow:
     0 14px 34px rgba(15, 23, 42, 0.34),
-    0 0 0 1px rgba(42, 171, 238, 0.24);
-  cursor: grab;
+    0 0 0 1px rgba(16, 185, 129, 0.28);
+  cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
 }
 
-.tg-float-widget:hover {
+.emca-support-launcher:hover {
   transform: translateY(-2px);
-  border-color: rgba(42, 171, 238, 0.7);
+  border-color: rgba(16, 185, 129, 0.65);
   box-shadow:
-    0 18px 40px rgba(15, 23, 42, 0.42),
-    0 0 0 3px rgba(42, 171, 238, 0.24);
+    0 18px 42px rgba(15, 23, 42, 0.42),
+    0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
-.tg-float-widget.is-dragging {
+.emca-support-launcher:focus-visible {
+  outline: 2px solid var(--emca-green-bright);
+  outline-offset: 3px;
+}
+
+.emca-support-hub.is-dragging .emca-support-launcher {
   cursor: grabbing;
   transform: scale(1.03);
   transition: none;
   box-shadow:
     0 24px 48px rgba(15, 23, 42, 0.48),
-    0 0 0 3px rgba(42, 171, 238, 0.45);
+    0 0 0 3px rgba(16, 185, 129, 0.42);
 }
 
-.tg-float-icon-wrap {
+.emca-support-hub[data-open='true'] .emca-support-launcher {
+  background: #0f1419;
+  border-color: rgba(16, 185, 129, 0.72);
+  box-shadow:
+    0 18px 42px rgba(15, 23, 42, 0.42),
+    0 0 0 3px rgba(16, 185, 129, 0.24);
+}
+
+.emca-launcher-avatar {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #32b9ff 0%, #229ed9 100%);
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #e4f3ea 70%, #b8dcc5 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 6px 16px rgba(34, 158, 217, 0.45);
+  box-shadow:
+    0 8px 20px rgba(16, 185, 129, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tg-float-online-dot {
+.emca-support-launcher:hover .emca-launcher-avatar {
+  transform: perspective(160px) rotateY(-10deg) rotateX(6deg) scale(1.04);
+}
+
+.emca-logo-3d-svg {
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(10, 41, 22, 0.28));
+}
+
+.emca-launcher-online-dot {
   position: absolute;
-  right: 1px;
-  bottom: 1px;
-  width: 10px;
-  height: 10px;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: #22c55e;
-  border: 2px solid #0f141a;
-  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  border: 2px solid #0f1419;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: emca-pulse-dot 2.4s ease-out infinite;
 }
 
-.tg-float-copy {
+@keyframes emca-pulse-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.emca-launcher-copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   line-height: 1.2;
+  text-align: left;
 }
 
-.tg-float-title {
-  font-size: 13px;
+.emca-launcher-title {
+  font-size: 13.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: #ffffff;
   white-space: nowrap;
 }
 
-.tg-float-sub {
+.emca-launcher-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   font-size: 10.5px;
-  font-weight: 600;
-  color: #7dd3fc;
+  font-weight: 700;
   white-space: nowrap;
 }
 
+.emca-txt-telegram {
+  color: #38bdf8;
+}
+
+.emca-txt-whatsapp {
+  color: #4ade80;
+}
+
+.emca-txt-bot {
+  color: #ffffff;
+}
+
+.emca-txt-sep {
+  color: rgba(255, 255, 255, 0.68);
+  font-weight: 600;
+}
+
+.emca-card-tg {
+  color: #0284c7;
+  font-weight: 800;
+}
+
+.emca-card-wa {
+  color: #16a34a;
+  font-weight: 800;
+}
+
+.emca-card-bot-badge {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  vertical-align: middle;
+  line-height: 1.3;
+}
+
+.emca-launcher-chevron {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #d1fae5;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.emca-support-hub[data-open='true'] .emca-launcher-chevron {
+  transform: rotate(180deg);
+  background: rgba(16, 185, 129, 0.22);
+  color: #ffffff;
+}
+
+/* Pop-Out Concierge Menu Card */
+.emca-support-popover {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 14px);
+  width: 332px;
+  max-width: calc(100vw - 28px);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.24),
+    0 6px 18px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom left;
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.22s ease;
+}
+
+.emca-support-hub[data-open='true'] .emca-support-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+/* Smart Flip Modifiers When Dragged Near Viewport Edges */
+.emca-support-hub[data-pop-v='bottom'] .emca-support-popover {
+  bottom: auto;
+  top: calc(100% + 14px);
+  transform-origin: top left;
+  transform: translateY(-12px) scale(0.96);
+}
+
+.emca-support-hub[data-pop-v='bottom'][data-open='true'] .emca-support-popover {
+  transform: translateY(0) scale(1);
+}
+
+.emca-support-hub[data-pop-h='right'] .emca-support-popover {
+  left: auto;
+  right: 0;
+  transform-origin: bottom right;
+}
+
+.emca-support-hub[data-pop-v='bottom'][data-pop-h='right'] .emca-support-popover {
+  transform-origin: top right;
+}
+
+.emca-support-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 16px;
+  background: linear-gradient(135deg, #0f1419 0%, #113b25 58%, #167a3e 100%);
+  color: #ffffff;
+}
+
+.emca-support-pop-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.emca-support-pop-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.emca-support-pop-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.emca-support-pop-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #bbf7d0;
+}
+
+.emca-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+}
+
+.emca-support-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.emca-support-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.emca-support-pop-intro {
+  margin: 0;
+  padding: 13px 16px 4px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.emca-support-channels {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.emca-bot-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--ink-primary);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.emca-bot-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.emca-bot-card--telegram:hover {
+  border-color: rgba(34, 158, 217, 0.55);
+}
+
+.emca-bot-card--whatsapp:hover {
+  border-color: rgba(22, 163, 74, 0.55);
+}
+
+.emca-bot-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.emca-bot-icon--telegram {
+  background: linear-gradient(135deg, #32b9ff 0%, #229ed9 100%);
+  box-shadow: 0 6px 14px rgba(34, 158, 217, 0.34);
+}
+
+.emca-bot-icon--whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.32);
+}
+
+.emca-bot-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.emca-bot-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.emca-bot-desc {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.emca-bot-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.emca-bot-pill--live {
+  background: #e8f6ee;
+  color: var(--emca-green-dark);
+  border: 1px solid rgba(22, 122, 62, 0.2);
+}
+
+.emca-bot-pill--pending {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.emca-support-pop-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #e2e8f0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.emca-support-foot-hint {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
 @media (max-width: 640px) {
-  .tg-float-widget {
+  .emca-support-hub {
     left: 14px;
     bottom: 16px;
-    padding: 7px;
   }
-  .tg-float-copy {
+  .emca-support-launcher {
+    padding: 6px 12px 6px 6px;
+    gap: 8px;
+  }
+  .emca-launcher-sub {
     display: none;
+  }
+  .emca-support-popover {
+    width: min(320px, calc(100vw - 28px));
   }
 }
 
 /* ==========================================================================
    COMPETITIVE MICRO-INTERACTIONS (AIRBNB · APARTMENTS.COM · BOOKING.COM)
    ========================================================================== */
-/* Apartments.com-style ultra-thin header scroll progress bar */
+/* Apartments.com-style ultra-thin header scroll progress bar (EMCA Emerald) */
 .header-scroll-progress {
   position: absolute;
   left: 0;
   bottom: -1px;
-  height: 2px;
+  height: 2.5px;
   width: 0%;
-  background: linear-gradient(90deg, #0f172a 0%, #167a3e 65%, #b7651d 100%);
+  background: linear-gradient(90deg, #0f5c2e 0%, #167a3e 55%, #10b981 100%);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.35);
   pointer-events: none;
   transition: width 0.08s linear;
 }
@@ -2852,11 +3598,15 @@ body.fx-vivid .tepu-sweep {
   }
 }
 
-/* Reduced Motion Safeguard (from tepusolutions.com REA spec) */
+/* Reduced Motion Safeguard */
 @media (prefers-reduced-motion: reduce) {
+  .emca-aurora,
   .tepu-particles,
   .tepu-sweep,
-  .hero-flash-accent {
+  .home-orbit-a,
+  .home-orbit-b,
+  .hero-flash-accent,
+  .emca-launcher-online-dot {
     animation: none !important;
   }
 }

@@ -14,14 +14,27 @@
     maps: 'https://maps.app.goo.gl/L896gADTuvFJ3ZB89?g_st=awb',
     whatsapp: 'https://wa.me/260969235707',
     telegram: 'https://t.me/EMCAHomesBot',
-    email: 'mailto:emcafinance2021@gmail.com',
+    email: 'mailto:muhireric2001@mail.com',
     phone: 'tel:+260966584650',
   });
 
-  // Integer exchange rate & shuttle fee in minor units (Ngwee / cents) for exact financial integrity
-  const ZMW_RATE = 27;
-  const SHUTTLE_USD_CENTS = 6500;
-  const SHUTTLE_ZMW_NGWEE = SHUTTLE_USD_CENTS * ZMW_RATE;
+  // Custom EMCA Support Bot Hub — paste the WhatsApp Bot URL into whatsapp.url when ready
+  const EMCA_SUPPORT_BOTS = Object.freeze({
+    telegram: Object.freeze({
+      name: 'EMCA Support Telegram Bot',
+      url: OFFICIAL_LINKS.telegram,
+      desc: '@EMCAHomesBot · Instant Telegram chat',
+    }),
+    whatsapp: Object.freeze({
+      name: 'EMCA Support WhatsApp Bot',
+      url: '', // <-- Paste EMCA Support WhatsApp Bot link here (e.g. 'https://wa.me/...')
+      descLive: 'Automated WhatsApp Bot · Instant chat',
+      descPending: 'Automated WhatsApp bot · Link pending',
+    }),
+  });
+
+  // Integer Kwacha minor-unit (Ngwee) constants for exact financial integrity
+  const SHUTTLE_ZMW_NGWEE = 175500; // K1,755.00
   const EXTENDED_STAY_MIN_DAYS = 30;
   const EXTENDED_STAY_DISCOUNT_BPS = 1800; // 18.00% in basis points
 
@@ -35,11 +48,8 @@
       beds: 2,
       baths: 2,
       sqft: 2067,
-      nightlyUsd: 56,
       nightlyZmw: 1500,
-      monthlyUsd: 1250,
       monthlyZmw: 33750,
-      preferZmw: true,
       unitLabel: 'day',
       rating: '4.9 Superhost',
       tags: Object.freeze(['riverside', '2bed', 'cbu', 'corporate']),
@@ -55,8 +65,26 @@
       ]),
       quickAmenities: Object.freeze(['60" Smart TV', 'Fiber WiFi', '5-Car Garage', '24h Security']),
       desc: 'Spacious 2-bedroom executive apartment in peaceful Riverside, Kitwe — featuring a full kitchen, dedicated workspace, balcony, free Wi-Fi, AC, and gated parking. Ideal for corporate travelers, consultants & families.',
-      photos: Object.freeze(['assets/emca1_living.jpg', 'assets/emca1_bedroom.jpg', 'assets/emca1_kitchen.jpg', 'assets/hero.jpg']),
-      photoLabels: Object.freeze(['Sitting Room', 'Bedroom', 'Kitchen', 'Exterior']),
+      photos: Object.freeze([
+        'assets/emca1_living.jpg',
+        'assets/emca1_media_lounge.jpg',
+        'assets/emca1_open_plan.jpg',
+        'assets/emca1_bedroom.jpg',
+        'assets/emca1_master_bed.jpg',
+        'assets/emca1_kitchen.jpg',
+        'assets/emca1_fitted_kitchen.jpg',
+        'assets/hero.jpg',
+      ]),
+      photoLabels: Object.freeze([
+        'Sitting Room',
+        'Media Lounge',
+        'Open-Plan Lounge',
+        'Bedroom',
+        'Master Suite',
+        'Kitchen',
+        'Fitted Kitchen',
+        'Exterior',
+      ]),
     }),
     Object.freeze({
       id: 'emca-2',
@@ -67,11 +95,8 @@
       beds: 2,
       baths: 2,
       sqft: 2454,
-      nightlyUsd: 56,
       nightlyZmw: 1500,
-      monthlyUsd: 1250,
       monthlyZmw: 33750,
-      preferZmw: true,
       unitLabel: 'day',
       rating: '9.7/10 Wonderful',
       tags: Object.freeze(['riverside', '2bed', 'corporate']),
@@ -87,68 +112,116 @@
       ]),
       quickAmenities: Object.freeze(['24h Concierge', 'Ambient Lounge', 'In-Unit Laundry', '24h Security']),
       desc: 'Recently renovated 2-bedroom residence at 1 Mukuba Road, Riverside, Kitwe — offering extra-wide living and dining space, full kitchen, in-unit laundry, 24-hour security, and quiet privacy. Ideal for mining & corporate executives and extended stays.',
-      photos: Object.freeze(['assets/emca2_living.jpg', 'assets/emca2_bedroom.jpg', 'assets/emca2_bathroom.jpg', 'assets/emca2_exterior.jpg']),
-      photoLabels: Object.freeze(['Sitting Room', 'Bedroom', 'Bathroom', 'Exterior']),
+      photos: Object.freeze([
+        'assets/emca2_living.jpg',
+        'assets/emca2_ambient_lounge.jpg',
+        'assets/emca2_bedroom.jpg',
+        'assets/emca2_master_suite.jpg',
+        'assets/emca2_exec_bedroom.jpg',
+        'assets/emca2_bathroom.jpg',
+        'assets/emca2_shower_bath.jpg',
+        'assets/emca2_exterior.jpg',
+      ]),
+      photoLabels: Object.freeze([
+        'Sitting Room',
+        'Ambient TV Lounge',
+        'Bedroom',
+        'Master Suite',
+        'Executive Bedroom',
+        'Bathroom',
+        'Walk-In Shower',
+        'Exterior',
+      ]),
     }),
     Object.freeze({
       id: 'emca-3',
-      title: 'EMCA Spacious Zamtel Flat — Ground Floor B9',
+      title: 'EMCA Spacious Zamtel Flat — Ground Floor B19',
       badge: 'EMCA Homes Lusaka',
       badgeGreen: true,
-      address: 'Lake Road, Zamtel Flats F9, Ground Floor B9, Ibex Hill / Kabulonga (Near Crossroads Mall & US Embassy), Lusaka',
+      address: 'Lake Road, Zamtel Flats F9, Ground Floor B19, Ibex Hill / Kabulonga (Near Crossroads Mall & US Embassy), Lusaka',
       beds: 2,
       baths: 2,
       sqft: 1280,
-      nightlyUsd: 31,
       nightlyZmw: 850,
-      monthlyUsd: 700,
       monthlyZmw: 18900,
-      preferZmw: true,
       unitLabel: 'day',
       rating: '4.8 ★ Verified',
       tags: Object.freeze(['lusaka', '2bed', 'corporate']),
       amenities: Object.freeze([
-        'Spacious 2-Bedroom Furnished Apartment (Ground Floor B9)',
+        'Spacious 2-Bedroom Furnished Apartment (Ground Floor B19)',
         'Lake Road, Zamtel Flats F9 — Ibex Hill / Kabulonga, Lusaka',
         'Minutes from Crossroads Mall & U.S. Embassy',
         'Tufted Master Bedroom Suite & Modern Leather Sitting Room',
         'Private Garden Veranda, Pergola Balcony & Dedicated Water Tank',
         '24/7 Guarded Compound, Fast WiFi & Free On-Site Parking',
       ]),
-      quickAmenities: Object.freeze(['Ground Floor B9', '2 Bedrooms', 'Near Crossroads Mall', 'Near US Embassy']),
-      desc: 'Smart, move-in ready 2-bedroom Lusaka apartment at Zamtel Flats F9 (Ground Floor B9) on Lake Road, combining everyday comfort, privacy, and central Ibex Hill / Kabulonga access at an unbeatable daily rate of K850. Ideal for solo business travelers & budget-smart stays.',
-      photos: Object.freeze(['assets/emca3_exterior.jpg', 'assets/emca3_balcony.jpg', 'assets/emca3_sitting.jpg', 'assets/emca3_bedroom.jpg']),
-      photoLabels: Object.freeze(['Exterior', 'Balcony', 'Sitting Room', 'Bedroom']),
+      quickAmenities: Object.freeze(['Ground Floor B19', '2 Bedrooms', 'Near Crossroads Mall', 'Near US Embassy']),
+      desc: 'Smart, move-in ready 2-bedroom Lusaka apartment at Zamtel Flats F9 (Ground Floor B19) on Lake Road, combining everyday comfort, privacy, and central Ibex Hill / Kabulonga access at an unbeatable daily rate of K850. Ideal for solo business travelers & budget-smart stays.',
+      photos: Object.freeze([
+        'assets/emca3_exterior.jpg',
+        'assets/emca3_balcony.jpg',
+        'assets/emca3_designer_lounge.jpg',
+        'assets/emca3_sitting.jpg',
+        'assets/emca3_living_lounge.jpg',
+        'assets/emca3_sectional_lounge.jpg',
+        'assets/emca3_bedroom.jpg',
+        'assets/emca3_master_suite.jpg',
+      ]),
+      photoLabels: Object.freeze([
+        'Exterior',
+        'Balcony',
+        'Designer Lounge',
+        'Sitting Room',
+        'Living Lounge',
+        'Sectional Lounge',
+        'Bedroom',
+        'Master Suite',
+      ]),
     }),
     Object.freeze({
       id: 'emca-4',
       title: 'EMCA Haven (Sovereign 3-Bedroom Duplex / Apartment)',
       badge: 'EMCA Homes Lusaka',
       badgeGreen: true,
-      address: 'Lake Road, Zamtel Flats F9, Ground Floor B9, Ibex Hill / Kabulonga (Near Crossroads Mall & US Embassy), Lusaka',
+      address: 'Lake Road, Zamtel Flats F9, Ground Floor B19, Ibex Hill / Kabulonga (Near Crossroads Mall & US Embassy), Lusaka',
       beds: 3,
       baths: 3,
       sqft: 2480,
-      nightlyUsd: 44,
       nightlyZmw: 1200,
-      monthlyUsd: 980,
       monthlyZmw: 26460,
-      preferZmw: true,
       unitLabel: 'day',
       rating: '5★ Family Pick',
       tags: Object.freeze(['lusaka', '3bed', 'corporate']),
       amenities: Object.freeze([
-        'Spacious 3-Bedroom, 3-Bathroom Duplex / Apartment (Ground Floor B9)',
+        'Spacious 3-Bedroom, 3-Bathroom Duplex / Apartment (Ground Floor B19)',
         'Lake Road, Zamtel Flats F9 — Ibex Hill / Kabulonga, Lusaka',
         'Minutes from Crossroads Mall & U.S. Embassy',
         'Private Garden Pergola & Outdoor Balcony Lounge',
         'Crisp Hotel-Grade Bedrooms & Modern Sitting Room',
         '24/7 Guarded Compound, Water Backup & Private Parking',
       ]),
-      quickAmenities: Object.freeze(['Ground Floor B9', 'Near Crossroads Mall', 'Near US Embassy', '3 Beds · 3 Baths']),
-      desc: 'Expansive 3-bedroom, 3-bathroom duplex apartment at Zamtel Flats F9 (Ground Floor B9) on Lake Road in Ibex Hill / Kabulonga — offering multi-level privacy and standout value at K1,200/day. Ideal for project teams, diplomats & family stays in Lusaka.',
-      photos: Object.freeze(['assets/emca4_exterior.jpg', 'assets/emca4_balcony.jpg', 'assets/emca4_sitting.jpg', 'assets/emca4_bedroom.jpg']),
-      photoLabels: Object.freeze(['Exterior', 'Balcony', 'Sitting Room', 'Bedroom']),
+      quickAmenities: Object.freeze(['Ground Floor B19', 'Near Crossroads Mall', 'Near US Embassy', '3 Beds · 3 Baths']),
+      desc: 'Expansive 3-bedroom, 3-bathroom duplex apartment at Zamtel Flats F9 (Ground Floor B19) on Lake Road in Ibex Hill / Kabulonga — offering multi-level privacy and standout value at K1,200/day. Ideal for project teams, diplomats & family stays in Lusaka.',
+      photos: Object.freeze([
+        'assets/emca4_exterior.jpg',
+        'assets/emca4_balcony.jpg',
+        'assets/emca4_sitting.jpg',
+        'assets/emca4_tv_lounge.jpg',
+        'assets/emca4_lounge_seating.jpg',
+        'assets/emca4_bedroom.jpg',
+        'assets/emca4_master_suite.jpg',
+        'assets/emca4_queen_suite.jpg',
+      ]),
+      photoLabels: Object.freeze([
+        'Exterior',
+        'Balcony',
+        'Sitting Room',
+        'Smart TV Lounge',
+        'Lounge Seating',
+        'Bedroom',
+        'Master Suite',
+        'Queen Suite',
+      ]),
     }),
   ]);
 
@@ -187,11 +260,8 @@
     return '#';
   }
 
-  // Application State — ZMK (ZMW) is the canonical standard currency; USD derives from live/fixed Zambian rate
+  // Application State — Zambian Kwacha (ZMW) only
   const state = {
-    currency: 'ZMW',
-    zmwRate: ZMW_RATE,
-    rateSource: 'Fixed Zambian Rate',
     searchQuery: '',
     stayMode: 'all',
     bedsFilter: 'all',
@@ -240,44 +310,57 @@
     }, { passive: true });
 
     function spawnSpark(forceVisible) {
-      const isAlabaster = Math.random() < 0.6;
+      const isEmerald = Math.random() < 0.45;
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: 4 + Math.random() * 8,
+        radius: 4 + Math.random() * 6,
         life: forceVisible ? Math.random() * 0.7 : 0,
-        duration: 2.2 + Math.random() * 2.8,
-        vx: (Math.random() - 0.5) * 6,
-        vy: -3 - Math.random() * 7,
-        color: isAlabaster ? '241, 245, 249' : '148, 163, 184',
+        duration: 2.8 + Math.random() * 3.0,
+        vx: (Math.random() - 0.5) * 5,
+        vy: -2.5 - Math.random() * 5,
+        color: isEmerald ? '16, 185, 129' : '232, 246, 238',
         angle: Math.random() * Math.PI,
       };
     }
 
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 16; i++) {
       sparks.push(spawnSpark(true));
     }
 
     let lastTime = performance.now();
 
     function drawStarFlash(s, alpha) {
-      const r = s.radius * 0.36;
-      const softAlpha = alpha * 0.42;
+      const r = s.radius * 0.42;
+      const softAlpha = alpha * 0.52;
       ctx.save();
       ctx.translate(s.x, s.y);
 
-      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.1);
-      grad.addColorStop(0, `rgba(255, 255, 255, ${softAlpha * 0.85})`);
-      grad.addColorStop(0.45, `rgba(${s.color}, ${softAlpha * 0.35})`);
+      // Soft ambient copper/ivory halo
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 2.5);
+      grad.addColorStop(0, `rgba(255, 252, 245, ${softAlpha * 0.92})`);
+      grad.addColorStop(0.4, `rgba(${s.color}, ${softAlpha * 0.48})`);
       grad.addColorStop(1, `rgba(${s.color}, 0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(0, 0, r * 2.1, 0, Math.PI * 2);
+      ctx.arc(0, 0, r * 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = `rgba(255, 255, 255, ${softAlpha * 0.9})`;
+      // Delicate 4-point specular star glint
+      ctx.rotate(s.angle * 0.15);
+      ctx.strokeStyle = `rgba(${s.color}, ${softAlpha * 0.65})`;
+      ctx.lineWidth = 0.85;
       ctx.beginPath();
-      ctx.arc(0, 0, Math.max(1.0, r * 0.32), 0, Math.PI * 2);
+      ctx.moveTo(-r * 1.9, 0);
+      ctx.lineTo(r * 1.9, 0);
+      ctx.moveTo(0, -r * 1.9);
+      ctx.lineTo(0, r * 1.9);
+      ctx.stroke();
+
+      // Crisp warm center core
+      ctx.fillStyle = `rgba(255, 253, 248, ${softAlpha * 0.95})`;
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(1.1, r * 0.34), 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -295,7 +378,7 @@
       ctx.clearRect(0, 0, width, height);
 
       if (state.tepuFx) {
-        const targetCount = state.vividFx ? 22 : 14;
+        const targetCount = state.vividFx ? 24 : 16;
         while (sparks.length < targetCount) sparks.push(spawnSpark(false));
         while (sparks.length > targetCount) sparks.pop();
 
@@ -332,36 +415,18 @@
   }
 
   // =========================================================================
-  // 3. HELPERS & DUAL-CURRENCY ZMK / LIVE-USD FORMATTING
+  // 3. HELPERS & ZAMBIAN KWACHA (ZMW) FORMATTING
   // =========================================================================
-  function zmkToUsd(zmk) {
-    const rate = Number.isFinite(state.zmwRate) && state.zmwRate > 0 ? state.zmwRate : ZMW_RATE;
-    return Math.round(zmk / rate);
-  }
-
   function formatZmk(zmk) {
     return `K${Math.round(zmk).toLocaleString()}`;
   }
 
-  function formatUsd(usd) {
-    return `$${Math.round(usd).toLocaleString()}`;
-  }
-
   function formatPropNightly(p) {
-    const zmk = p.nightlyZmw || Math.round(p.nightlyUsd * state.zmwRate);
-    return state.currency === 'USD' ? formatUsd(zmkToUsd(zmk)) : formatZmk(zmk);
-  }
-
-  function formatPropAltDaily(p) {
-    const zmk = p.nightlyZmw || Math.round(p.nightlyUsd * state.zmwRate);
-    return state.currency === 'USD'
-      ? `${formatZmk(zmk)} ZMK`
-      : `≈ ${formatUsd(zmkToUsd(zmk))} USD`;
+    return formatZmk(p.nightlyZmw);
   }
 
   function formatPropMonthly(p) {
-    const zmk = p.monthlyZmw || Math.round(p.monthlyUsd * state.zmwRate);
-    return state.currency === 'USD' ? formatUsd(zmkToUsd(zmk)) : formatZmk(zmk);
+    return formatZmk(p.monthlyZmw);
   }
 
   function syncMapPinPrices() {
@@ -382,48 +447,9 @@
       setText('map-preview-title', activeProp.title);
       setText(
         'map-preview-meta',
-        `${activeProp.address} · ${activeProp.beds} Beds · ${activeProp.baths} Baths · ${formatPropNightly(activeProp)}/${unit} (${formatPropAltDaily(activeProp)})`
+        `${activeProp.address} · ${activeProp.beds} Beds · ${activeProp.baths} Baths · ${formatPropNightly(activeProp)}/${unit}`
       );
     }
-  }
-
-  // Live Zambian Kwacha (USD -> ZMW) rate fetch with strict VibeSec sanity bounds & fixed fallback
-  function fetchLiveZambianRate() {
-    if (typeof fetch !== 'function') return;
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 4500) : 0;
-
-    fetch('https://open.er-api.com/v6/latest/USD', {
-      method: 'GET',
-      cache: 'no-store',
-      signal: controller ? controller.signal : undefined,
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        const liveZmw = data && data.rates ? Number(data.rates.ZMW) : NaN;
-        // VibeSec financial integrity guard: accept only realistic ZMW/USD range [10..60]
-        if (Number.isFinite(liveZmw) && liveZmw >= 10 && liveZmw <= 60) {
-          state.zmwRate = Number(liveZmw.toFixed(2));
-          state.rateSource = 'Live Zambian Rate';
-          renderListings();
-          updateCalculator();
-          syncMapPinPrices();
-          if (state.activeModalProp && document.getElementById('property-modal')?.classList.contains('open')) {
-            const unit = state.activeModalProp.unitLabel || 'day';
-            setText('modal-prop-price', `${formatPropNightly(state.activeModalProp)} / ${unit}`);
-            setText(
-              'modal-prop-monthly',
-              `${formatPropAltDaily(state.activeModalProp)} / ${unit} · ${formatPropMonthly(state.activeModalProp)} / mo`
-            );
-          }
-        }
-      })
-      .catch(() => {
-        // Offline or sandboxed: seamlessly retain fixed Zambian fallback rate (ZMW_RATE)
-      })
-      .finally(() => {
-        if (timer) clearTimeout(timer);
-      });
   }
 
   function showToast(msg) {
@@ -468,9 +494,9 @@
     });
 
     if (state.sortBy === 'price-asc') {
-      list = [...list].sort((a, b) => a.nightlyUsd - b.nightlyUsd);
+      list = [...list].sort((a, b) => a.nightlyZmw - b.nightlyZmw);
     } else if (state.sortBy === 'price-desc') {
-      list = [...list].sort((a, b) => b.nightlyUsd - a.nightlyUsd);
+      list = [...list].sort((a, b) => b.nightlyZmw - a.nightlyZmw);
     } else if (state.sortBy === 'size-desc') {
       list = [...list].sort((a, b) => b.sqft - a.sqft);
     }
@@ -524,8 +550,8 @@
             : `${formatPropNightly(p)}/${unit}`;
         const secondaryPrice =
           state.stayMode === 'month'
-            ? `${formatPropNightly(p)}/${unit} (${formatPropAltDaily(p)})`
-            : `${formatPropAltDaily(p)}/${unit} · ${formatPropMonthly(p)}/mo`;
+            ? `${formatPropNightly(p)}/${unit}`
+            : `${formatPropMonthly(p)}/mo`;
 
         const safeId = escapeAttr(p.id);
         const safeTitle = escapeHtml(p.title);
@@ -629,7 +655,7 @@
     setText('modal-prop-title', prop.title);
     setText('modal-prop-address', prop.address);
     setText('modal-prop-price', `${formatPropNightly(prop)} / ${unit}`);
-    setText('modal-prop-monthly', `${formatPropAltDaily(prop)} / ${unit} · ${formatPropMonthly(prop)} / mo`);
+    setText('modal-prop-monthly', `${formatPropMonthly(prop)} / month · Zambian Kwacha (ZMW)`);
     setText('modal-prop-desc', prop.desc);
 
     const thumbs = document.getElementById('modal-thumbs');
@@ -690,7 +716,7 @@
     return PROPERTIES.find((p) => p.id === rawVal) || PROPERTIES[0];
   }
 
-  // Exact integer minor-unit (Ngwee / cents) estimator — zero floating-point drift
+  // Exact integer minor-unit (Ngwee) Kwacha estimator — zero floating-point drift
   function updateCalculator() {
     const prop = resolveSelectedTierProperty();
     const daysEl = document.getElementById('calc-nights');
@@ -706,40 +732,26 @@
       days === 1 ? '1 Day' : `${days} Days${days >= EXTENDED_STAY_MIN_DAYS ? ' (18% Off!)' : ''}`
     );
 
-    const activeRate = Number.isFinite(state.zmwRate) && state.zmwRate > 0 ? state.zmwRate : ZMW_RATE;
-    const shuttleNgwee = Math.round(SHUTTLE_USD_CENTS * activeRate);
-
     const dailyZmwNgwee = Math.round(prop.nightlyZmw * 100);
     const subtotalNgwee = dailyZmwNgwee * days;
     const discountNgwee =
       days >= EXTENDED_STAY_MIN_DAYS
         ? Math.round((subtotalNgwee * EXTENDED_STAY_DISCOUNT_BPS) / 10000)
         : 0;
-    const netNgwee = subtotalNgwee - discountNgwee + (includeShuttle ? shuttleNgwee : 0);
+    const netNgwee = subtotalNgwee - discountNgwee + (includeShuttle ? SHUTTLE_ZMW_NGWEE : 0);
 
     const totalZmw = Math.round(netNgwee / 100);
     const savedZmw = Math.round(discountNgwee / 100);
-    const totalUsd = Math.round(netNgwee / (100 * activeRate));
-    const savedUsd = Math.round(discountNgwee / (100 * activeRate));
 
-    setText(
-      'calc-total-usd',
-      state.currency === 'USD' ? `$${totalUsd.toLocaleString()}` : `K${totalZmw.toLocaleString()}`
-    );
+    setText('calc-total-usd', `K${totalZmw.toLocaleString()}`);
 
-    const altLine =
-      state.currency === 'USD'
-        ? `= K${totalZmw.toLocaleString()} ZMK`
-        : `≈ $${totalUsd.toLocaleString()} USD`;
-    const rateNote = `1 USD = K${activeRate.toFixed(2)} (${state.rateSource})`;
-    const discNote =
+    const shuttleNote = includeShuttle ? ' · Includes Airport Shuttle (+K1,755)' : '';
+    const metaText =
       discountNgwee > 0
-        ? state.currency === 'USD'
-          ? ` · Saved $${savedUsd.toLocaleString()} (18% Off)`
-          : ` · Saved K${savedZmw.toLocaleString()} (18% Off)`
-        : '';
+        ? `Saved K${savedZmw.toLocaleString()} (18% Corporate Extended-Stay Discount)${shuttleNote}`
+        : `Standard Zambian Kwacha (ZMW) Rate${shuttleNote}`;
 
-    setText('calc-total-meta', `${altLine}${discNote} · ${rateNote}`);
+    setText('calc-total-meta', metaText);
   }
 
   function copyTextSafely(text, onDone) {
@@ -810,30 +822,6 @@
       if (Number.isFinite(idx)) setModalPhoto(idx);
     });
 
-    // Currency Switcher (ZMK standard default; updates cards, map pins, estimator, and modal)
-    document.querySelectorAll('.currency-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextCurrency = btn.dataset.currency === 'USD' ? 'USD' : 'ZMW';
-        state.currency = nextCurrency;
-        document.querySelectorAll('.currency-btn').forEach((b) =>
-          b.classList.toggle('active', b.dataset.currency === state.currency)
-        );
-        renderListings();
-        updateCalculator();
-        syncMapPinPrices();
-        if (state.activeModalProp && document.getElementById('property-modal')?.classList.contains('open')) {
-          const unit = state.activeModalProp.unitLabel || 'day';
-          setText('modal-prop-price', `${formatPropNightly(state.activeModalProp)} / ${unit}`);
-          setText(
-            'modal-prop-monthly',
-            `${formatPropAltDaily(state.activeModalProp)} / ${unit} · ${formatPropMonthly(state.activeModalProp)} / mo`
-          );
-        }
-        const label = state.currency === 'USD' ? `USD $ (1 USD = K${state.zmwRate.toFixed(2)})` : 'ZMK K (Standard Price)';
-        showToast(`Reference currency set to ${label}`);
-      });
-    });
-
     // Category Pills & Sort
     document.querySelectorAll('#category-pills .filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -857,21 +845,40 @@
       });
     });
 
-    // Interactive 3D Map Pins
+    // Interactive 3D Map Pins & Corridor Focus Switcher
+    const mapCard = document.getElementById('kitwe-map-canvas');
+
+    function selectMapPin(pin) {
+      if (!pin) return;
+      const prop = PROPERTIES.find((p) => p.id === pin.dataset.propId);
+      if (!prop) return;
+      document.querySelectorAll('.map-pin-btn').forEach((b) => b.classList.remove('active'));
+      pin.classList.add('active');
+      const unit = prop.unitLabel || 'day';
+      setText('map-preview-title', prop.title);
+      setText(
+        'map-preview-meta',
+        `${prop.address} · ${prop.beds} Beds · ${prop.baths} Baths · ${formatPropNightly(prop)}/${unit}`
+      );
+      const previewBtn = document.getElementById('map-preview-btn');
+      if (previewBtn) previewBtn.dataset.propId = prop.id;
+    }
+
     document.querySelectorAll('.map-pin-btn').forEach((pin) => {
-      pin.addEventListener('click', () => {
-        const prop = PROPERTIES.find((p) => p.id === pin.dataset.propId);
-        if (!prop) return;
-        document.querySelectorAll('.map-pin-btn').forEach((b) => b.classList.remove('active'));
-        pin.classList.add('active');
-        const unit = prop.unitLabel || 'day';
-        setText('map-preview-title', prop.title);
-        setText(
-          'map-preview-meta',
-          `${prop.address} · ${prop.beds} Beds · ${prop.baths} Baths · ${formatPropNightly(prop)}/${unit} (${formatPropAltDaily(prop)})`
+      pin.addEventListener('click', () => selectMapPin(pin));
+    });
+
+    document.querySelectorAll('.map-corridor-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const corridor = btn.dataset.mapCorridor || 'all';
+        document.querySelectorAll('.map-corridor-btn').forEach((b) =>
+          b.classList.toggle('active', b === btn)
         );
-        const previewBtn = document.getElementById('map-preview-btn');
-        if (previewBtn) previewBtn.dataset.propId = prop.id;
+        if (mapCard) mapCard.setAttribute('data-corridor', corridor);
+        if (corridor === 'kitwe' || corridor === 'lusaka') {
+          const firstPin = document.querySelector(`.map-pin-btn[data-city="${corridor}"]`);
+          if (firstPin) selectMapPin(firstPin);
+        }
       });
     });
 
@@ -943,7 +950,7 @@
       const p = state.activeModalProp;
       if (!p) return;
       const unit = p.unitLabel || 'day';
-      const summary = `${p.title} (${p.rating}) — ${formatPropNightly(p)}/${unit} (${formatPropAltDaily(p)}) | ${p.beds} Beds, ${p.baths} Baths | ${p.address} | WhatsApp: +260 96 9235707 | Telegram: https://t.me/EMCAHomesBot`;
+      const summary = `${p.title} (${p.rating}) — ${formatPropNightly(p)}/${unit} | ${p.beds} Beds, ${p.baths} Baths | ${p.address} | WhatsApp: +260 96 9235707 | Telegram: https://t.me/EMCAHomesBot`;
       copyTextSafely(summary, () => showToast(`Copied ${p.title} details to clipboard!`));
     });
 
@@ -1032,10 +1039,61 @@
     updateScroll();
   }
 
-  function initDraggableTelegramWidget() {
-    const widget = document.getElementById('telegram-float-widget');
-    if (!widget) return;
+  function initEmcaSupportHub() {
+    const hub = document.getElementById('emca-support-hub');
+    const launcher = document.getElementById('emca-support-launcher');
+    const popover = document.getElementById('emca-support-popover');
+    const closeBtn = document.getElementById('emca-support-close');
+    const tgLink = document.getElementById('emca-bot-telegram');
+    const waLink = document.getElementById('emca-bot-whatsapp');
+    const waDesc = document.getElementById('emca-bot-whatsapp-desc');
+    const waPill = document.getElementById('emca-bot-whatsapp-pill');
+    const launcherSub = document.getElementById('emca-launcher-sub');
+    if (!hub || !launcher || !popover) return;
 
+    // Hydrate bot channels from EMCA_SUPPORT_BOTS config
+    if (tgLink) {
+      const safeTg = safeExternalUrl(EMCA_SUPPORT_BOTS.telegram.url);
+      if (safeTg !== '#') {
+        tgLink.setAttribute('href', safeTg);
+        tgLink.setAttribute('target', '_blank');
+        tgLink.setAttribute('rel', 'noopener noreferrer');
+      }
+    }
+
+    const safeWaBot = EMCA_SUPPORT_BOTS.whatsapp.url ? safeExternalUrl(EMCA_SUPPORT_BOTS.whatsapp.url) : '#';
+    const waBotReady = safeWaBot !== '#';
+
+    if (waLink) {
+      if (waBotReady) {
+        waLink.setAttribute('href', safeWaBot);
+        waLink.setAttribute('target', '_blank');
+        waLink.setAttribute('rel', 'noopener noreferrer');
+        waLink.removeAttribute('data-bot-pending');
+        if (waDesc) waDesc.textContent = EMCA_SUPPORT_BOTS.whatsapp.descLive;
+        if (waPill) {
+          waPill.textContent = 'Live ↗';
+          waPill.classList.remove('emca-bot-pill--pending');
+          waPill.classList.add('emca-bot-pill--live');
+        }
+      } else {
+        waLink.setAttribute('href', '#emca-whatsapp-bot');
+        waLink.removeAttribute('target');
+        waLink.setAttribute('data-bot-pending', 'true');
+        if (waDesc) waDesc.textContent = EMCA_SUPPORT_BOTS.whatsapp.descPending;
+        if (waPill) {
+          waPill.textContent = 'Soon';
+          waPill.classList.remove('emca-bot-pill--live');
+          waPill.classList.add('emca-bot-pill--pending');
+        }
+        waLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          showToast('EMCA Support WhatsApp Bot link is coming soon — try our Telegram Bot now!');
+        });
+      }
+    }
+
+    let isOpen = false;
     let dragging = false;
     let moved = false;
     let startX = 0;
@@ -1045,8 +1103,26 @@
     const DRAG_THRESHOLD_PX = 6;
     const EDGE_PAD_PX = 10;
 
+    function updatePopoverPlacement() {
+      const rect = launcher.getBoundingClientRect();
+      const popWidth = Math.min(332, window.innerWidth - 28);
+      const popHeight = 320;
+      const openBelow = rect.top < popHeight && window.innerHeight - rect.bottom > rect.top;
+      const alignRight = rect.left + popWidth > window.innerWidth - EDGE_PAD_PX && rect.right > popWidth;
+      hub.setAttribute('data-pop-v', openBelow ? 'bottom' : 'top');
+      hub.setAttribute('data-pop-h', alignRight ? 'right' : 'left');
+    }
+
+    function setOpen(nextOpen) {
+      isOpen = Boolean(nextOpen);
+      if (isOpen) updatePopoverPlacement();
+      hub.setAttribute('data-open', isOpen ? 'true' : 'false');
+      launcher.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      popover.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    }
+
     function clampPosition(left, top) {
-      const rect = widget.getBoundingClientRect();
+      const rect = launcher.getBoundingClientRect();
       const maxLeft = Math.max(EDGE_PAD_PX, window.innerWidth - rect.width - EDGE_PAD_PX);
       const maxTop = Math.max(EDGE_PAD_PX, window.innerHeight - rect.height - EDGE_PAD_PX);
       return {
@@ -1055,61 +1131,86 @@
       };
     }
 
-    widget.addEventListener('pointerdown', (e) => {
+    launcher.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      const rect = widget.getBoundingClientRect();
+      const rect = hub.getBoundingClientRect();
       dragging = true;
       moved = false;
       startX = e.clientX;
       startY = e.clientY;
       origLeft = rect.left;
       origTop = rect.top;
-      if (widget.setPointerCapture) {
-        try { widget.setPointerCapture(e.pointerId); } catch (_) {}
+      if (launcher.setPointerCapture) {
+        try { launcher.setPointerCapture(e.pointerId); } catch (_) {}
       }
     });
 
-    widget.addEventListener('pointermove', (e) => {
+    launcher.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
       if (!moved && Math.hypot(dx, dy) > DRAG_THRESHOLD_PX) {
         moved = true;
-        widget.classList.add('is-dragging');
-        widget.style.bottom = 'auto';
-        widget.style.right = 'auto';
+        hub.classList.add('is-dragging');
+        hub.style.bottom = 'auto';
+        hub.style.right = 'auto';
       }
       if (!moved) return;
       const pos = clampPosition(origLeft + dx, origTop + dy);
-      widget.style.left = `${pos.left}px`;
-      widget.style.top = `${pos.top}px`;
+      hub.style.left = `${pos.left}px`;
+      hub.style.top = `${pos.top}px`;
+      if (isOpen) updatePopoverPlacement();
     });
 
     function endDrag(e) {
       if (!dragging) return;
       dragging = false;
-      widget.classList.remove('is-dragging');
-      if (widget.releasePointerCapture) {
-        try { widget.releasePointerCapture(e.pointerId); } catch (_) {}
+      hub.classList.remove('is-dragging');
+      if (launcher.releasePointerCapture) {
+        try { launcher.releasePointerCapture(e.pointerId); } catch (_) {}
       }
     }
 
-    widget.addEventListener('pointerup', endDrag);
-    widget.addEventListener('pointercancel', endDrag);
+    launcher.addEventListener('pointerup', endDrag);
+    launcher.addEventListener('pointercancel', endDrag);
 
-    widget.addEventListener('click', (e) => {
+    launcher.addEventListener('click', (e) => {
       if (moved) {
         e.preventDefault();
         moved = false;
+        return;
+      }
+      setOpen(!isOpen);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        setOpen(false);
+        launcher.focus();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (isOpen && !hub.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) {
+        setOpen(false);
+        launcher.focus();
       }
     });
 
     window.addEventListener('resize', () => {
-      if (!widget.style.top) return;
-      const rect = widget.getBoundingClientRect();
-      const pos = clampPosition(rect.left, rect.top);
-      widget.style.left = `${pos.left}px`;
-      widget.style.top = `${pos.top}px`;
+      if (hub.style.top) {
+        const rect = hub.getBoundingClientRect();
+        const pos = clampPosition(rect.left, rect.top);
+        hub.style.left = `${pos.left}px`;
+        hub.style.top = `${pos.top}px`;
+      }
+      if (isOpen) updatePopoverPlacement();
     }, { passive: true });
   }
 
@@ -1118,10 +1219,9 @@
     initTepuSparkFlashes();
     initUIEvents();
     initScrollPolish();
-    initDraggableTelegramWidget();
+    initEmcaSupportHub();
     renderListings();
     updateCalculator();
     syncMapPinPrices();
-    fetchLiveZambianRate();
   });
 })();

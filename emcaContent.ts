@@ -48,7 +48,7 @@ export const emcaContent = {
         id: "transparent-pricing",
         title: "Transparent Kwacha Pricing",
         description:
-          "Clear daily rates from K850 to K1,500 with zero hidden booking markups. Book direct and keep more value than USD-priced hotels.",
+          "Clear daily Kwacha rates from K850 to K1,500 with zero hidden booking markups. Book direct for transparent local value.",
       },
       {
         id: "two-city-corridor",
@@ -66,7 +66,7 @@ export const emcaContent = {
         id: "prime-neighborhoods",
         title: "Quiet, Connected Locations",
         description:
-          "Stay in secure residential pockets—Mukuba Road in Riverside, Kitwe (minutes from CBU and Nkana Mall) and Zamtel Flats in Lusaka.",
+          "Stay in secure residential pockets—Mukuba Road in Riverside, Kitwe (minutes from CBU and Mukuba Mall) and Zamtel Flats in Lusaka.",
       },
       {
         id: "proven-management",
