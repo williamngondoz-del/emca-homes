@@ -244,21 +244,57 @@
     return escapeHtml(value).replace(/`/g, '&#96;');
   }
 
+  // VibeSec: single-segment asset filenames only (no "..", no nested paths) or inline base64 images
+  const SAFE_MEDIA_RE = /^(?:assets\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)|data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/;
+
   function safeMediaSrc(src) {
     const s = String(src ?? '').trim();
-    if (/^(assets\/[a-zA-Z0-9_./-]+\.(?:jpg|jpeg|png|webp)|data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+)$/.test(s)) {
-      return s;
-    }
-    return '';
+    return SAFE_MEDIA_RE.test(s) ? s : '';
   }
+
+  // VibeSec: parse with the WHATWG URL parser + explicit official-host allowlist
+  const OFFICIAL_EXTERNAL_HOSTS = Object.freeze(new Set([
+    'web.facebook.com', 'www.facebook.com', 'facebook.com',
+    'vm.tiktok.com', 'www.tiktok.com',
+    'maps.app.goo.gl', 'www.google.com', 'maps.google.com',
+    'wa.me', 'api.whatsapp.com',
+    't.me', 'telegram.me',
+  ]));
+  const SAFE_MAILTO_RE = /^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const SAFE_TEL_RE = /^tel:\+?[0-9]{7,15}$/;
 
   function safeExternalUrl(url) {
     const s = String(url ?? '').trim();
-    if (/^(https:\/\/|mailto:|tel:)/i.test(s)) {
-      return s;
+    if (!s || s.length > 4096 || /[\u0000-\u001F\u007F\s\\]/.test(s)) return '#';
+    if (SAFE_MAILTO_RE.test(s) || SAFE_TEL_RE.test(s)) return s;
+    try {
+      const u = new URL(s);
+      if (u.protocol !== 'https:' || u.username || u.password || u.port) return '#';
+      if (!OFFICIAL_EXTERNAL_HOSTS.has(u.hostname.toLowerCase())) return '#';
+      return u.href;
+    } catch (_) {
+      return '#';
     }
-    return '#';
   }
+
+  // VibeSec: strip control chars, bidi overrides & spreadsheet/CSV formula triggers from guest input
+  function sanitizeGuestText(value, maxLen) {
+    let s = String(value ?? '')
+      .replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (/^\+[0-9\s()-]{6,20}$/.test(s)) return s.slice(0, maxLen); // valid international phone
+    s = s.replace(/^[=+\-@|%]+/, '').trim();
+    return s.slice(0, maxLen);
+  }
+
+  const ALLOWED_CATEGORIES = Object.freeze(new Set(['all', 'riverside', '2bed', '3bed', 'cbu', 'corporate', 'lusaka', 'kitwe', 'family', 'budget']));
+  const ALLOWED_SORTS = Object.freeze(new Set(['featured', 'price-asc', 'price-desc', 'size-desc', 'beds-desc', 'rating']));
+  const ALLOWED_CORRIDORS = Object.freeze(new Set(['all', 'kitwe', 'lusaka']));
+  const ALLOWED_MODALS = Object.freeze(new Set(['property-modal']));
+  const ALLOWED_DRAWERS = Object.freeze(new Set(['menu-drawer']));
+  const ALLOWED_STAY_TYPES = new Set();
+  const BOOKING_COOLDOWN_MS = 3000;
 
   // Application State — Zambian Kwacha (ZMW) only
   const state = {
@@ -766,6 +802,7 @@
   }
 
   function fallbackCopyText(text, onDone) {
+    let ok = false;
     try {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -774,12 +811,17 @@
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      ok = document.execCommand('copy') === true;
       document.body.removeChild(ta);
     } catch (_) {
-      // Clipboard blocked in strict sandbox; still show confirmation toast
+      ok = false;
     }
-    onDone();
+    if (ok) {
+      onDone();
+    } else {
+      // VibeSec: never claim an official payment/contact number was copied when it was not
+      showToast(`Copy blocked by your browser — please copy manually: ${text.slice(0, 80)}`);
+    }
   }
 
   function initUIEvents() {
@@ -822,24 +864,25 @@
       if (Number.isFinite(idx)) setModalPhoto(idx);
     });
 
-    // Category Pills & Sort
+    // Category Pills & Sort (VibeSec: allowlisted state values only)
+    const pickCategory = (v) => (ALLOWED_CATEGORIES.has(v) ? v : 'all');
     document.querySelectorAll('#category-pills .filter-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.category = btn.dataset.filter || 'all';
+        state.category = pickCategory(btn.dataset.filter);
         updateCategoryPills();
         renderListings();
       });
     });
 
     document.getElementById('sort-select')?.addEventListener('change', (e) => {
-      state.sortBy = e.target.value;
+      state.sortBy = ALLOWED_SORTS.has(e.target.value) ? e.target.value : 'featured';
       renderListings();
     });
 
     // Footer Quick Filter Links
     document.querySelectorAll('[data-quick-filter]').forEach((link) => {
       link.addEventListener('click', () => {
-        state.category = link.dataset.quickFilter || 'all';
+        state.category = pickCategory(link.dataset.quickFilter);
         updateCategoryPills();
         renderListings();
       });
@@ -870,13 +913,16 @@
 
     document.querySelectorAll('.map-corridor-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const corridor = btn.dataset.mapCorridor || 'all';
+        const raw = btn.dataset.mapCorridor || 'all';
+        const corridor = ALLOWED_CORRIDORS.has(raw) ? raw : 'all';
         document.querySelectorAll('.map-corridor-btn').forEach((b) =>
           b.classList.toggle('active', b === btn)
         );
         if (mapCard) mapCard.setAttribute('data-corridor', corridor);
-        if (corridor === 'kitwe' || corridor === 'lusaka') {
-          const firstPin = document.querySelector(`.map-pin-btn[data-city="${corridor}"]`);
+        if (corridor !== 'all') {
+          const firstPin = Array.from(document.querySelectorAll('.map-pin-btn')).find(
+            (pin) => pin.dataset.city === corridor
+          );
           if (firstPin) selectMapPin(firstPin);
         }
       });
@@ -916,7 +962,9 @@
     document.getElementById('open-menu-btn')?.addEventListener('click', () => openDrawer('menu-drawer'));
 
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      btn.addEventListener('click', () => {
+        if (ALLOWED_MODALS.has(btn.dataset.closeModal)) closeModal(btn.dataset.closeModal);
+      });
     });
 
     document.querySelectorAll('.modal-backdrop').forEach((bg) => {
@@ -926,7 +974,9 @@
     });
 
     document.querySelectorAll('[data-close-drawer]').forEach((btn) => {
-      btn.addEventListener('click', () => closeDrawer(btn.dataset.closeDrawer));
+      btn.addEventListener('click', () => {
+        if (ALLOWED_DRAWERS.has(btn.dataset.closeDrawer)) closeDrawer(btn.dataset.closeDrawer);
+      });
     });
 
     document.querySelectorAll('.drawer-backdrop').forEach((bg) => {
@@ -954,31 +1004,66 @@
       copyTextSafely(summary, () => showToast(`Copied ${p.title} details to clipboard!`));
     });
 
-    // Enforce min check-in date = today
+    // Enforce min check-in date = today (local calendar date, not UTC)
+    const toLocalIso = (d) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const checkinEl = document.getElementById('book-checkin');
     if (checkinEl) {
-      const todayIso = new Date().toISOString().split('T')[0];
-      checkinEl.setAttribute('min', todayIso);
+      const maxDate = new Date();
+      maxDate.setFullYear(maxDate.getFullYear() + 2);
+      checkinEl.setAttribute('min', toLocalIso(new Date()));
+      checkinEl.setAttribute('max', toLocalIso(maxDate));
     }
 
+    // Stay-type allowlist derived from the official <option> values
+    document.querySelectorAll('#book-stay-type option').forEach((opt) => {
+      if (opt.value) ALLOWED_STAY_TYPES.add(opt.value);
+    });
+
     // Validated Booking Inquiry Form Submission + Booking.com-Style Instant WhatsApp/Telegram Handoff
+    let lastBookingSubmitAt = 0;
     document.getElementById('booking-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
+
+      // VibeSec: client-side anti-spam cooldown
+      const now = Date.now();
+      if (now - lastBookingSubmitAt < BOOKING_COOLDOWN_MS) {
+        showToast('Please wait a moment before sending another inquiry.');
+        return;
+      }
+
       const nameInput = document.getElementById('book-name');
       const contactInput = document.getElementById('book-contact');
       const checkinInput = document.getElementById('book-checkin');
       const stayTypeInput = document.getElementById('book-stay-type');
 
-      const name = (nameInput?.value || '').trim().slice(0, 100);
-      const contact = (contactInput?.value || '').trim().slice(0, 120);
-      const checkin = (checkinInput?.value || '').trim();
-      const stayType = (stayTypeInput?.value || 'Short Stay').trim();
+      const name = sanitizeGuestText(nameInput?.value, 100);
+      const contact = sanitizeGuestText(contactInput?.value, 120);
+      const checkin = String(checkinInput?.value || '').trim();
+      const rawStay = String(stayTypeInput?.value || '').trim();
+      const stayType = ALLOWED_STAY_TYPES.has(rawStay) ? rawStay : (ALLOWED_STAY_TYPES.values().next().value || 'Short Stay');
 
       if (name.length < 2 || contact.length < 5 || !checkin) {
         showToast('Please enter your name, phone/email, and check-in date.');
         return;
       }
 
+      const validContact =
+        /^\+?[0-9\s()-]{7,20}$/.test(contact) || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(contact);
+      if (!validContact) {
+        showToast('Please enter a valid phone number (e.g. +260 97…) or email address.');
+        return;
+      }
+
+      const isoOk = /^\d{4}-\d{2}-\d{2}$/.test(checkin);
+      const minIso = toLocalIso(new Date());
+      const maxIso = checkinInput?.getAttribute('max') || '9999-12-31';
+      if (!isoOk || Number.isNaN(Date.parse(`${checkin}T00:00:00`)) || checkin < minIso || checkin > maxIso) {
+        showToast('Please choose a valid check-in date from today onwards.');
+        return;
+      }
+
+      lastBookingSubmitAt = now;
       const prop = state.activeModalProp;
       const propName = prop ? prop.title : 'EMCA Homes';
       const rateText = prop ? `${formatPropNightly(prop)}/${prop.unitLabel || 'day'}` : '';
@@ -986,7 +1071,7 @@
 
       const waLink = document.getElementById('booking-wa-link');
       if (waLink) {
-        waLink.href = `https://wa.me/260969235707?text=${encodeURIComponent(msgText)}`;
+        waLink.href = safeExternalUrl(`https://wa.me/260969235707?text=${encodeURIComponent(msgText)}`);
       }
       setText(
         'booking-handoff-summary',
@@ -1001,10 +1086,13 @@
     const progressEl = document.getElementById('header-scroll-progress');
     const navLinks = Array.from(document.querySelectorAll('.header-center .nav-link[href^="#"]'));
     const sections = navLinks
-      .map((link) => ({
-        link,
-        section: document.querySelector(link.getAttribute('href')),
-      }))
+      .map((link) => {
+        const href = link.getAttribute('href') || '';
+        return {
+          link,
+          section: /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(href) ? document.getElementById(href.slice(1)) : null,
+        };
+      })
       .filter((item) => item.section);
 
     let ticking = false;

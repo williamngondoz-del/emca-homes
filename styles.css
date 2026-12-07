@@ -3007,11 +3007,31 @@ body.fx-vivid .home-orbit {
   position: fixed;
   left: 22px;
   bottom: 24px;
-  z-index: 52;
+  z-index: 58;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   font-family: var(--font-sans);
+}
+
+/* Floating EMCA Homes widget — soft idle hover-float */
+@keyframes emcaWidgetFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+.emca-support-hub[data-open='false']:not(.is-dragging) .emca-support-launcher {
+  animation: emcaWidgetFloat 4.2s ease-in-out infinite;
+}
+
+.emca-support-hub .emca-support-launcher:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emca-support-hub .emca-support-launcher {
+    animation: none !important;
+  }
 }
 
 /* Floating Pill Launcher */
